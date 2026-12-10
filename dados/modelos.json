@@ -6,7 +6,7 @@
     "tipo": "Template Visual",
     "icone": "fa-palette",
     "link": "https://www.canva.com/design/DAHaJs7gD6k/Xh4xGpdHKU0pdWvf2s-EuA/edit",
-    "download": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf#page=1"
+    "download": null
   },
   {
     "id": "MOD-002",
@@ -15,7 +15,7 @@
     "tipo": "Manual Padrão",
     "icone": "fa-book-open",
     "link": "https://www.canva.com/design/DAHaJs7gD6k/Xh4xGpdHKU0pdWvf2s-EuA/edit",
-    "download": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf#page=67"
+    "download": null
   },
   {
     "id": "MOD-003",
@@ -24,7 +24,7 @@
     "tipo": "Procedimento Padrão",
     "icone": "fa-list-check",
     "link": "https://www.canva.com/design/DAHaJs7gD6k/Xh4xGpdHKU0pdWvf2s-EuA/edit",
-    "download": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf#page=37"
+    "download": null
   },
   {
     "id": "MOD-004",
@@ -33,7 +33,7 @@
     "tipo": "Ficha Técnica",
     "icone": "fa-id-card",
     "link": "https://www.canva.com/design/DAHaJs7gD6k/Xh4xGpdHKU0pdWvf2s-EuA/edit",
-    "download": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf#page=48"
+    "download": null
   },
   {
     "id": "MOD-005",
@@ -42,7 +42,7 @@
     "tipo": "Matriz de Indicadores",
     "icone": "fa-chart-line",
     "link": "https://www.canva.com/design/DAHaJs7gD6k/Xh4xGpdHKU0pdWvf2s-EuA/edit",
-    "download": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf#page=14"
+    "download": null
   },
   {
     "id": "MOD-006",
@@ -51,15 +51,15 @@
     "tipo": "Matriz de Riscos",
     "icone": "fa-shield-halved",
     "link": "https://www.canva.com/design/DAHaJs7gD6k/Xh4xGpdHKU0pdWvf2s-EuA/edit",
-    "download": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf#page=70"
+    "download": null
   },
   {
     "id": "MOD-007",
-    "titulo": "Modelo de Minuta Contratual Padrão para Manutenção",
-    "descricao": "Minuta jurídica e caderno de encargos padronizado para contratação e fiscalização com regras de SLA e glosas automáticas.",
-    "tipo": "Minuta Jurídica",
-    "icone": "fa-file-contract",
-    "link": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf#page=98",
-    "download": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf#page=98"
+    "titulo": "Documento Único Consolidado de Gestão de Riscos",
+    "descricao": "Consolidação institucional de todos os riscos mapeados, controles existentes e ações de tratamento das frentes do Projeto DIMP.",
+    "tipo": "Documento Consolidado",
+    "icone": "fa-file-shield",
+    "link": "reports/Documento-Consolidado-Gestao-de-Riscos-DIMP-SESAP.html",
+    "download": "reports/Documento-Consolidado-Gestao-de-Riscos-DIMP-SESAP.html"
   }
 ]

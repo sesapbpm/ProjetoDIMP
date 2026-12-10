@@ -1,0 +1,102 @@
+[
+  {
+    "id": "MEL-001",
+    "frente": "Terceirizados",
+    "acao": "Implantação e disseminação do Bot Planilhas e Extrator Universal na conferência de folhas de ponto",
+    "objetivo": "Reduzir em >98% o tempo de tratamento documental e padronizar o atesto mensal dos contratos de terceirização (R$ 115 mi/ano).",
+    "etapa": "Fase Tática — Automação e Padronização",
+    "prazo": "Nov/2025 – Out/2026",
+    "responsavel": "CGC / DPCON / Fiscais de Contrato",
+    "status": "Em andamento"
+  },
+  {
+    "id": "MEL-002",
+    "frente": "Aquisições",
+    "acao": "Cadastramento estrutural de setores ocultos no SIPAC e concessão de perfis operacionais",
+    "objetivo": "Regularizar o cadastro estrutural das 56 unidades de saúde e eliminar o Efeito Casca no módulo Almoxarifado.",
+    "etapa": "Eixo 1 — Estabilização Sistêmica",
+    "prazo": "Mai/2026 – Jun/2026",
+    "responsavel": "CAS / TI / Equipe DIMP",
+    "status": "Em andamento"
+  },
+  {
+    "id": "MEL-003",
+    "frente": "Aquisições",
+    "acao": "Saneamento do backlog de entrada (687 notas fiscais) e monitoramento quinzenal por RPA Certifica-Nota",
+    "objetivo": "Reduzir o tempo médio de espera das notas pendentes para menos de 30 dias e manter o ciclo de consolidação em até 15 minutos.",
+    "etapa": "Eixo 1 e 2 — Saneamento e Sustentabilidade",
+    "prazo": "Mai/2026 – Out/2026",
+    "responsavel": "CAS / Fiscais de Unidade / Automação",
+    "status": "Em andamento"
+  },
+  {
+    "id": "MEL-004",
+    "frente": "Aquisições",
+    "acao": "Homologação do Grau de Utilização do SIPAC e expansão do Dashboard Andon georreferenciado",
+    "objetivo": "Institucionalizar o indicador oficial de maturidade da CAS com alertas automáticos de desvios de backlog.",
+    "etapa": "Eixo 3 — Inteligência de Processos",
+    "prazo": "Jul/2026 – Out/2026",
+    "responsavel": "Gestão CAS / TI / Equipe DIMP",
+    "status": "Planejado"
+  },
+  {
+    "id": "MEL-005",
+    "frente": "Sistemas",
+    "acao": "Conclusão da integração Contratos.gov.br – SEI e capacitação dos fiscais e gestores",
+    "objetivo": "Permitir importação direta de documentos do SEI para o Contratos.gov.br, eliminando retrabalho e ampliando a base além dos 47 contratos iniciais.",
+    "etapa": "Fase Tática — Integração Sistêmica",
+    "prazo": "Jan/2026 – Out/2026",
+    "responsavel": "COTIC / UGTSIC / CTI / DPCON",
+    "status": "Em andamento"
+  },
+  {
+    "id": "MEL-006",
+    "frente": "Sistemas",
+    "acao": "Estruturação física e organizacional da Unidade de Gestão de Contratos (DPCON) e modelo de bonificação de fiscais",
+    "objetivo": "Consolidar o layout aprovado (Opção 2 — 10º andar) e definir critérios jurídicos para pontuação de produtividade dos fiscais.",
+    "etapa": "Fase Tática — Governança Contratual",
+    "prazo": "Fev/2026 – Out/2026",
+    "responsavel": "Gabinete / COADI / Assessoria Jurídica",
+    "status": "Em andamento"
+  },
+  {
+    "id": "MEL-007",
+    "frente": "Manutenção",
+    "acao": "Implantação piloto da Minuta Contratual Padrão (PCM, SLA, KPI e IMR) no Hemonorte",
+    "objetivo": "Validar o modelo de pagamento vinculado a desempenho e níveis de serviço em ambiente real para replicação nas demais unidades.",
+    "etapa": "Fase Tática — Piloto de Manutenção",
+    "prazo": "Mai/2026 – Out/2026",
+    "responsavel": "Engenharia Clínica / Hemonorte / Fiscais",
+    "status": "Planejado"
+  },
+  {
+    "id": "MEL-008",
+    "frente": "Compras",
+    "acao": "Integração PNCP – Compras.gov.br (alternativa priorizada via método multicritério FITradeoff)",
+    "objetivo": "Reduzir preenchimentos manuais e planilhas intermediárias no acompanhamento do Plano de Contratações Anual (PCA).",
+    "etapa": "Fase Tática — Modernização da Central de Compras",
+    "prazo": "Mai/2026 – Out/2026",
+    "responsavel": "Central de Compras / TI SESAP",
+    "status": "Planejado"
+  },
+  {
+    "id": "MEL-009",
+    "frente": "Compras",
+    "acao": "Formalização da rotina de governança do PCA (reuniões operacionais, táticas e estratégicas)",
+    "objetivo": "Instituir acompanhamento quinzenal/mensal/bimestral com ata formal de encaminhamentos apoiada pelo Dashboard PCA.",
+    "etapa": "Fase Tática — Governança do PCA",
+    "prazo": "Mai/2026 – Out/2026",
+    "responsavel": "Central de Compras / Áreas Demandantes",
+    "status": "Em andamento"
+  },
+  {
+    "id": "MEL-010",
+    "frente": "Custos",
+    "acao": "Regularização de credenciais no ApuraSUS e construção de dashboards gerenciais de custos",
+    "objetivo": "Extrair indicadores confiáveis de custos hospitalares e ambulatoriais para subsidiar a alocação orçamentária da Secretaria Adjunta.",
+    "etapa": "Fase Tática — Gestão de Custos",
+    "prazo": "Mar/2026 – Out/2026",
+    "responsavel": "Núcleo de Economia da Saúde / Secretaria Adjunta",
+    "status": "Em andamento"
+  }
+]

@@ -1,92 +1,83 @@
 [
   {
-    "id": "POP-001",
-    "titulo": "POP — Autuação e Instrução de Processo de Dispensa de Licitação",
+    "id": "BC-001",
+    "titulo": "Base de Conhecimento — Macroprocesso de Processos Licitatórios (SESAP/RN)",
     "frente": "Compras",
-    "tipo": "Procedimento Operacional Padrão",
-    "descricao": "Roteiro detalhado para montagem dos autos de dispensa com contrato no SEI, checklist de admissibilidade e instrução para envio à PGE.",
-    "link": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf#page=48",
-    "download": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf"
+    "tipo": "Base de Conhecimento",
+    "descricao": "Documentação completa (v1.0 · 19/11/2026) abrangendo Credenciamento, Pregão Eletrônico, Inexigibilidade e Dispensa de Licitação, com agentes, base legal, indicadores, riscos e fluxogramas.",
+    "link": "reports/Base de Conhecimento - Macroprocesso de Processos Licitatorios SESAP-RN.pdf",
+    "download": "reports/Base de Conhecimento - Macroprocesso de Processos Licitatorios SESAP-RN.pdf"
   },
   {
-    "id": "POP-002",
-    "titulo": "POP — Conferência de Folhas de Ponto e Apuração de Glosas de Terceirizados",
-    "frente": "Terceirizados",
-    "tipo": "Procedimento Operacional Padrão",
-    "descricao": "Metodologia baseada em VSM para conferência ágil de frequência, checagem de certidões trabalhistas e planilha automatizada de retenção.",
-    "link": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf#page=14",
-    "download": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf"
+    "id": "BC-002",
+    "titulo": "Base de Conhecimento — Planejamento e Gestão do Plano de Contratações Anual (PCA)",
+    "frente": "Compras",
+    "tipo": "Base de Conhecimento",
+    "descricao": "Macroprocesso (v1.0 · 08/2026) que reúne as fases de planejamento, monitoramento e consolidação das demandas de contratação da Central de Compras/COADI.",
+    "link": "reports/Base de Conhecimento - Planejamento e Gestao do PCA.pdf",
+    "download": "reports/Base de Conhecimento - Planejamento e Gestao do PCA.pdf"
   },
   {
-    "id": "POP-003",
-    "titulo": "POP — Recebimento e Inspeção Técnica de Materiais de Consumo",
+    "id": "BC-003",
+    "titulo": "Base de Conhecimento — Fase de Planejamento do Plano de Contratações Anual (PCA)",
+    "frente": "Compras",
+    "tipo": "Base de Conhecimento",
+    "descricao": "Subprocesso detalhado (v1.0 · 08/2026) de levantamento, cadastro de DFDs no PNCP, priorização, compatibilidade orçamentária, aprovação e publicação do PCA.",
+    "link": "reports/Base de Conhecimento - Fase de Planejamento do PCA.pdf",
+    "download": "reports/Base de Conhecimento - Fase de Planejamento do PCA.pdf"
+  },
+  {
+    "id": "BC-004",
+    "titulo": "Base de Conhecimento — Monitoramento do Plano de Contratações Anual (PCA)",
+    "frente": "Compras",
+    "tipo": "Base de Conhecimento",
+    "descricao": "Subprocesso (v1.0 · 08/2026) de extração de dados do PNCP, calendário de compras, preenchimento de status por área técnica e atualização do dashboard de monitoramento.",
+    "link": "reports/Base de Conhecimento - Monitoramento do PCA.pdf",
+    "download": "reports/Base de Conhecimento - Monitoramento do PCA.pdf"
+  },
+  {
+    "id": "BC-005",
+    "titulo": "Base de Conhecimento — Macroprocesso de Aquisição de Materiais (SESAP/RN)",
     "frente": "Aquisições",
-    "tipo": "Procedimento Operacional Padrão",
-    "descricao": "Procedimento para inspeção física, quarentena, conferência de lotes e cadastro de entrada de medicamentos e insumos no SISLOG.",
-    "link": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf#page=37",
-    "download": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf"
+    "tipo": "Base de Conhecimento",
+    "descricao": "Documentação consolidada (v1.0 · 19/11/2026) dos quatro subprocessos de suprimentos: Gêneros Alimentícios, Bens Permanentes, Materiais de Consumo e OPME.",
+    "link": "reports/Base de Conhecimento - Macroprocesso de Aquisicao de Materiais SESAP-RN.pdf",
+    "download": "reports/Base de Conhecimento - Macroprocesso de Aquisicao de Materiais SESAP-RN.pdf"
   },
   {
-    "id": "POP-004",
-    "titulo": "Manual de Operação do Robô RPA e Painel Power BI de Inventário",
-    "frente": "Aquisições",
-    "tipo": "Manual Operacional",
-    "descricao": "Guia de uso e manutenção do script de extração automática de dados dos hospitais para apuração de estoque crítico em tempo real.",
-    "link": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf#page=52",
-    "download": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf"
+    "id": "BC-006",
+    "titulo": "Base de Conhecimento — Adesão e Parametrização Inicial da Unidade ao PNGC/ApuraSUS",
+    "frente": "Custos",
+    "tipo": "Base de Conhecimento",
+    "descricao": "Documentação (v1.0 · 13/11/2026) para adesão formal da unidade ao PNGC, liberação de acesso SCPA/ApuraSUS e parametrização de centros de custo, itens e rateios.",
+    "link": "reports/Base de Conhecimento - Adesao e Parametrizacao Inicial PNGC ApuraSUS.pdf",
+    "download": "reports/Base de Conhecimento - Adesao e Parametrizacao Inicial PNGC ApuraSUS.pdf"
   },
   {
-    "id": "POP-005",
-    "titulo": "Manual de Gestão e Fiscalização de Contratos de Manutenção Hospitalar",
-    "frente": "Manutenção",
-    "tipo": "Manual de Gestão",
-    "descricao": "Manual completo para fiscais técnicos e administrativos com critérios de medição de ordens de serviço, cálculo de MTTR e aplicação de glosas.",
-    "link": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf#page=67",
-    "download": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf"
+    "id": "BC-007",
+    "titulo": "Base de Conhecimento — Apuração Mensal de Custos Hospitalares no ApuraSUS",
+    "frente": "Custos",
+    "tipo": "Base de Conhecimento",
+    "descricao": "Rotina mensal (v1.0 · 13/11/2026) de apuração de custos por absorção (alocação recíproca), geração de arquivos DSP/PRD e emissão de relatórios até o dia 20.",
+    "link": "reports/Base de Conhecimento - Apuracao Mensal de Custos Hospitalares ApuraSUS.pdf",
+    "download": "reports/Base de Conhecimento - Apuracao Mensal de Custos Hospitalares ApuraSUS.pdf"
   },
   {
-    "id": "POP-006",
-    "titulo": "Manual de Obtenção de Acesso e Operação no Contratos.gov.br",
+    "id": "BC-008",
+    "titulo": "Base de Conhecimento — Ingestão e Visualização dos Dados no Painel de Custos Hospitalares",
+    "frente": "Custos",
+    "tipo": "Base de Conhecimento",
+    "descricao": "Processo tecnológico (v1.0 · 13/11/2026) de envio dos CSVs do ApuraSUS ao Painel de Custos (gateway, API Python e Supabase) com validação, conciliação e selo de qualidade.",
+    "link": "reports/Base de Conhecimento - Ingestao e Visualizacao Painel de Custos Hospitalares.pdf",
+    "download": "reports/Base de Conhecimento - Ingestao e Visualizacao Painel de Custos Hospitalares.pdf"
+  },
+  {
+    "id": "BC-009",
+    "titulo": "Base de Conhecimento — Macroprocesso da Frente de Sistemas e Contratos",
     "frente": "Sistemas",
-    "tipo": "Manual de Sistema",
-    "descricao": "Passo a passo com telas do sistema federal para cadastramento de fiscais, autenticação Gov.br e lançamento de atestos eletrônicos.",
-    "link": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf#page=63",
-    "download": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf"
-  },
-  {
-    "id": "POP-007",
-    "titulo": "POP — Rito de Liquidação Digital de Pagamentos de Contratos Formalizados",
-    "frente": "Sistemas",
-    "tipo": "Procedimento Operacional Padrão",
-    "descricao": "Fluxo integrado entre SEI, SIPAC e Contratos.gov.br para validação de notas fiscais com redução do ciclo de liquidação.",
-    "link": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf#page=60",
-    "download": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf"
-  },
-  {
-    "id": "POP-008",
-    "titulo": "Caderno de Encargos e Minuta Padrão de Manutenção Predial e Hospitalar",
-    "frente": "Manutenção",
-    "tipo": "Caderno Técnico",
-    "descricao": "Minuta contratual padronizada do Projeto DIMP com cláusulas de garantia, SLA e matriz de penalidades técnicas para editais da SESAP.",
-    "link": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf#page=98",
-    "download": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf"
-  },
-  {
-    "id": "POP-009",
-    "titulo": "Manual de Aquisição e Rastreabilidade de OPME",
-    "frente": "Aquisições",
-    "tipo": "Manual Operacional",
-    "descricao": "Diretrizes para regulação e fiscalização de materiais implantáveis especiais, auditoria de prontuários cirúrgicos e controle de consignados.",
-    "link": "reports/Relatório Parcial Projeto DIMP SESAP.pdf#page=32",
-    "download": "reports/Relatório Parcial Projeto DIMP SESAP.pdf"
-  },
-  {
-    "id": "POP-010",
-    "titulo": "POP — Coleta, Fracionamento e Distribuição Segura de Hemocomponentes",
-    "frente": "Históricos e Transversais",
-    "tipo": "Procedimento Operacional Padrão",
-    "descricao": "Protocolo técnico de segurança transfusional e fluxo de informação no SBSWeb do HEMONORTE.",
-    "link": "reports/Relatório Parcial Projeto DIMP SESAP.pdf#page=60",
-    "download": "reports/Relatório Parcial Projeto DIMP SESAP.pdf"
+    "tipo": "Base de Conhecimento",
+    "descricao": "Documentação oficial (v1.0 · 20/11/2026) integrando mapeamento de pagamento contratual, implantação Contratos.gov.br–SEI, DPCON, estudo de produtividade e dashboards.",
+    "link": "reports/Base de Conhecimento - Macroprocesso Frente de Sistemas e Contratos.pdf",
+    "download": "reports/Base de Conhecimento - Macroprocesso Frente de Sistemas e Contratos.pdf"
   }
 ]
