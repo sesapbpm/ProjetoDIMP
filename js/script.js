@@ -24,6 +24,14 @@
         popsFront: 'Todas',
         popsType: 'Todos',
 
+        // Filtros de Monitoramento, Cronograma e Indicadores Críticos
+        monitorSearch: '',
+        monitorFront: 'Todas',
+        scheduleSearch: '',
+        scheduleFront: 'Todas',
+        scheduleStatus: 'Todos',
+        criticalIndFront: 'Todas',
+
         selectedProcess: null
     };
 
@@ -36,6 +44,9 @@
         setupModal();
         setupBpmSectionTabs();
         setupPopsFilters();
+        setupMonitoringFilters();
+        setupScheduleFilters();
+        setupCriticalIndicatorFilters();
         setupStreamlitControls();
         setupExMembersAccordion();
         setupReportsFilter();
@@ -55,9 +66,11 @@
                 fetch('dados/modelos.json').then(r => r.json()),
                 fetch('dados/pops_manuais.json').then(r => r.json()),
                 fetch('dados/documentos.json').then(r => r.json()),
-                fetch('dados/capacitacoes.json').then(r => r.json())
-            ]).then(([processos, modelos, pops_manuais, documentos, capacitacoes]) => {
-                state.data = { processos, modelos, pops_manuais, documentos, capacitacoes };
+                fetch('dados/capacitacoes.json').then(r => r.json()),
+                fetch('dados/cronograma_melhorias.json').then(r => r.json()),
+                fetch('dados/indicadores_criticos.json').then(r => r.json())
+            ]).then(([processos, modelos, pops_manuais, documentos, capacitacoes, cronograma_melhorias, indicadores_criticos]) => {
+                state.data = { processos, modelos, pops_manuais, documentos, capacitacoes, cronograma_melhorias, indicadores_criticos };
                 renderPortal();
             }).catch(err => {
                 console.error('Erro ao carregar bases de dados:', err);
@@ -75,7 +88,11 @@
         updateKpiCounters();
         renderRepository();
         renderBpmSection();
+        renderMonitoringTable();
+        renderImprovementSchedule();
+        renderCriticalIndicators();
         renderReports();
+        renderIndicatorEvidencePanel();
     }
 
     /**
@@ -325,7 +342,7 @@
                 const resetBtn = document.getElementById('reset-filters-btn');
                 if (resetBtn) resetBtn.addEventListener('click', resetAllFilters);
             }
-            if (tableBody) tableBody.innerHTML = `<tr><td colspan="9" class="text-center py-4">Nenhum processo encontrado com os filtros atuais.</td></tr>`;
+            if (tableBody) tableBody.innerHTML = `<tr><td colspan="10" class="text-center py-4">Nenhum processo encontrado com os filtros atuais.</td></tr>`;
             return;
         }
 
@@ -345,7 +362,8 @@
                     
                     <div class="process-card-meta">
                         <div class="meta-item"><i class="fa-solid fa-building-user"></i> <span>${p.unidade}</span></div>
-                        <div class="meta-item"><i class="fa-solid fa-layer-group"></i> <span>Nível ${p.nivel} · Versão ${p.versao}</span></div>
+                        <div class="meta-item"><i class="fa-solid fa-code-branch"></i> <span>Versão ${p.versao} · Atualizado: ${p.data_atualizacao_br || p.ultima_atualizacao}</span></div>
+                        <div class="meta-item"><i class="fa-regular fa-calendar-check"></i> <span>Próxima atualização: ${p.proxima_atualizacao || 'Ciclo de 2 anos'}</span></div>
                     </div>
 
                     <p class="process-card-desc">${p.descricao}</p>
@@ -354,9 +372,11 @@
                         <span class="flow-pill available">
                             <i class="fa-solid fa-diagram-project"></i> Processo Mapeado
                         </span>
-                        <span class="flow-pill ${p.has_pop ? 'available' : 'unavailable'}">
-                            <i class="fa-solid ${p.has_pop ? 'fa-book' : 'fa-pen'}"></i> Base de Conhecimento
+                        ${p.link_base_conhecimento ? `
+                        <span class="flow-pill available">
+                            <i class="fa-solid fa-book"></i> Base de Conhecimento
                         </span>
+                        ` : ''}
                     </div>
 
                     <div class="process-card-footer">
@@ -383,16 +403,17 @@
                     <td><strong>${p.nome}</strong></td>
                     <td><span class="table-front-tag">${p.frente}</span></td>
                     <td class="text-muted">${p.unidade}</td>
-                    <td>${p.nivel}</td>
                     <td>
                         <div class="table-flows">
                             <span class="badge-mini badge-blue"><i class="fa-solid fa-diagram-project"></i> Processo Mapeado</span>
                         </div>
                     </td>
                     <td><span class="status-pill-sm status-${p.status.toLowerCase().replace(/\s+/g, '-')}">${p.status}</span></td>
-                    <td>v${p.versao}</td>
+                    <td><strong>v${p.versao}</strong></td>
+                    <td>${p.data_atualizacao_br || p.ultima_atualizacao}</td>
+                    <td><span class="next-review-pill">${p.proxima_atualizacao || 'Bienal'}</span></td>
                     <td>
-                        <button class="btn btn-xs btn-primary table-view-btn" data-code="${p.codigo}" title="Visualizar Detalhes">
+                        <button class="btn btn-xs btn-primary table-view-btn" data-code="${p.codigo}" title="Visualizar Detalhes e Histórico">
                             <i class="fa-solid fa-eye"></i> Visualizar
                         </button>
                     </td>
@@ -522,15 +543,24 @@
             }
         }
 
-        // Caixa 2 — Base de Conhecimento
+        // Caixa 2 — Base de Conhecimento (exibida somente quando houver documento anexo pronto)
+        const knowledgeBox = document.getElementById('modal-knowledge-box');
+        const actionBoxes = document.getElementById('modal-action-boxes');
         const docButtonsContainer = document.getElementById('modal-doc-buttons');
-        if (docButtonsContainer) {
-            const docLink = process.link_base_conhecimento || 'reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf';
-            docButtonsContainer.innerHTML = `
-                <a href="${docLink}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
-                    <i class="fa-solid fa-file-pdf"></i> Acessar Documento Completo
-                </a>
-            `;
+        if (process.link_base_conhecimento) {
+            if (knowledgeBox) knowledgeBox.classList.remove('hidden');
+            if (actionBoxes) actionBoxes.classList.remove('single-box');
+            if (docButtonsContainer) {
+                docButtonsContainer.innerHTML = `
+                    <a href="${process.link_base_conhecimento}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+                        <i class="fa-solid fa-file-pdf"></i> Acessar Base de Conhecimento
+                    </a>
+                `;
+            }
+        } else {
+            if (knowledgeBox) knowledgeBox.classList.add('hidden');
+            if (actionBoxes) actionBoxes.classList.add('single-box');
+            if (docButtonsContainer) docButtonsContainer.innerHTML = '';
         }
 
         // 5. Base Normativa e Legal
@@ -538,7 +568,43 @@
             ? `<i class="fa-solid fa-scale-balanced"></i> ${process.base_normativa}` 
             : 'Legislação estadual e federal aplicável à administração pública e saúde pública.';
 
-        // 6. Situação de Validação e Versão
+        // 6. Monitoramento, Critério de Revisão e Tabela de Histórico de Versões
+        const monitorSummary = document.getElementById('modal-monitoring-summary');
+        if (monitorSummary) {
+            monitorSummary.innerHTML = `
+                <div class="monitor-meta-pills">
+                    <span class="monitor-meta-item"><i class="fa-solid fa-code-branch"></i> <strong>Versão Atual:</strong> v${process.versao}</span>
+                    <span class="monitor-meta-item"><i class="fa-regular fa-calendar"></i> <strong>Atualização:</strong> ${process.data_atualizacao_br || process.ultima_atualizacao}</span>
+                    <span class="monitor-meta-item highlight"><i class="fa-regular fa-calendar-check"></i> <strong>Próx. Atualização (2 anos):</strong> ${process.proxima_atualizacao || 'Bienal'}</span>
+                </div>
+                <p class="monitor-criterion-text"><strong>Orientação / Critério de Revisão:</strong> ${process.criterio_revisao || 'Revisão ordinária bienal (a cada 2 anos) ou extraordinária por mudança hierárquica, alteração do processo ou inclusão/exclusão de ferramenta.'}</p>
+            `;
+        }
+
+        const historyBody = document.getElementById('modal-version-history-body');
+        if (historyBody) {
+            const historyList = process.historico_versoes && process.historico_versoes.length > 0
+                ? process.historico_versoes
+                : [{
+                    versao: process.versao,
+                    data: process.data_atualizacao_br || process.ultima_atualizacao,
+                    alteracao: 'Versão vigente do processo no repositório institucional.',
+                    motivacao: 'Emissão / Atualização documental',
+                    responsavel: process.unidade || 'SESAP/RN'
+                }];
+
+            historyBody.innerHTML = historyList.map(h => `
+                <tr>
+                    <td><strong class="text-primary">v${h.versao}</strong></td>
+                    <td>${h.data}</td>
+                    <td>${h.alteracao}</td>
+                    <td>${h.motivacao}</td>
+                    <td class="text-muted">${h.responsavel}</td>
+                </tr>
+            `).join('');
+        }
+
+        // 7. Situação de Validação e Versão
         const statusFooterPill = document.getElementById('modal-status-footer-pill');
         if (statusFooterPill) {
             statusFooterPill.textContent = process.status;
@@ -546,7 +612,7 @@
         }
         const versionTag = document.getElementById('modal-version-tag');
         if (versionTag) {
-            versionTag.textContent = `Versão ${process.versao} · Atualizado em ${process.ultima_atualizacao}`;
+            versionTag.textContent = `Versão ${process.versao} · Atualizado em ${process.data_atualizacao_br || process.ultima_atualizacao} · Próx. revisão: ${process.proxima_atualizacao || 'Bienal'}`;
         }
 
         // Exibe o modal
@@ -689,6 +755,281 @@
                 renderPopsManuais();
             });
         }
+    }
+
+    /**
+     * Aba 3 (Gestão por Processos): Cronograma de Monitoramento e Histórico de Versões de Todos os Fluxos
+     */
+    function renderMonitoringTable() {
+        const tbody = document.getElementById('monitoring-table-body');
+        if (!tbody || !state.data || !state.data.processos) return;
+
+        const list = state.data.processos.filter(p => {
+            if (state.monitorFront !== 'Todas') {
+                const frentes = [p.frente, ...(p.frentes_relacionadas || [])];
+                if (!frentes.includes(state.monitorFront)) return false;
+            }
+            if (state.monitorSearch) {
+                const q = state.monitorSearch.toLowerCase();
+                const hit = p.codigo.toLowerCase().includes(q)
+                    || p.nome.toLowerCase().includes(q)
+                    || (p.criterio_revisao || '').toLowerCase().includes(q)
+                    || p.unidade.toLowerCase().includes(q);
+                if (!hit) return false;
+            }
+            return true;
+        });
+
+        if (list.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="8" class="text-center py-4">Nenhum processo encontrado para o filtro selecionado.</td></tr>`;
+            return;
+        }
+
+        tbody.innerHTML = list.map(p => {
+            const history = p.historico_versoes || [];
+            const historyRows = history.map(h => `
+                <tr>
+                    <td><strong>v${h.versao}</strong></td>
+                    <td>${h.data}</td>
+                    <td>${h.alteracao}</td>
+                    <td>${h.motivacao}</td>
+                    <td>${h.responsavel}</td>
+                </tr>
+            `).join('');
+
+            return `
+                <tr class="monitor-main-row">
+                    <td><strong class="text-primary">${p.codigo}</strong></td>
+                    <td>
+                        <strong>${p.nome}</strong>
+                        <div class="table-sub-meta">${p.unidade}</div>
+                    </td>
+                    <td><span class="table-front-tag">${p.frente}</span></td>
+                    <td><span class="version-pill">v${p.versao}</span></td>
+                    <td>${p.data_atualizacao_br || p.ultima_atualizacao}</td>
+                    <td><span class="next-review-pill">${p.proxima_atualizacao || 'Bienal'}</span></td>
+                    <td class="criterion-cell">${p.criterio_revisao || 'Revisão bienal (2 anos) ou sob demanda'}</td>
+                    <td>
+                        <div class="monitor-actions-col">
+                            <button class="btn btn-xs btn-outline toggle-history-btn" data-code="${p.codigo}" aria-expanded="false">
+                                <i class="fa-solid fa-clock-rotate-left"></i> Histórico (${history.length || 1})
+                            </button>
+                            <button class="btn btn-xs btn-primary monitor-open-process-btn" data-code="${p.codigo}" title="Abrir ficha e fluxograma do processo">
+                                <i class="fa-solid fa-eye"></i> Fluxo
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+                <tr class="history-detail-row hidden" id="history-row-${p.codigo}">
+                    <td colspan="8">
+                        <div class="inline-history-card">
+                            <div class="inline-history-header">
+                                <span><i class="fa-solid fa-list-ol"></i> <strong>Histórico de Versões — ${p.codigo} · ${p.nome}</strong></span>
+                                <span class="inline-history-next">Periodicidade: ${p.periodicidade_revisao || 'Bienal (a cada 2 anos)'} · Próxima revisão prevista: <strong>${p.proxima_atualizacao}</strong></span>
+                            </div>
+                            <table class="inline-history-table">
+                                <thead>
+                                    <tr>
+                                        <th>Versão</th>
+                                        <th>Data</th>
+                                        <th>Descrição da Alteração</th>
+                                        <th>Motivação / Critério de Revisão</th>
+                                        <th>Responsável</th>
+                                    </tr>
+                                </thead>
+                                <tbody>${historyRows}</tbody>
+                            </table>
+                        </div>
+                    </td>
+                </tr>
+            `;
+        }).join('');
+
+        tbody.querySelectorAll('.toggle-history-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const code = btn.getAttribute('data-code');
+                const detailRow = document.getElementById(`history-row-${code}`);
+                if (detailRow) {
+                    const isHidden = detailRow.classList.toggle('hidden');
+                    btn.setAttribute('aria-expanded', !isHidden);
+                    btn.classList.toggle('active', !isHidden);
+                }
+            });
+        });
+
+        tbody.querySelectorAll('.monitor-open-process-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const code = btn.getAttribute('data-code');
+                openProcessModal(code);
+            });
+        });
+    }
+
+    function setupMonitoringFilters() {
+        const searchEl = document.getElementById('monitor-search');
+        const frontEl = document.getElementById('monitor-filter-front');
+
+        if (searchEl) {
+            searchEl.addEventListener('input', (e) => {
+                state.monitorSearch = e.target.value.trim();
+                renderMonitoringTable();
+            });
+        }
+        if (frontEl) {
+            frontEl.addEventListener('change', (e) => {
+                state.monitorFront = e.target.value;
+                renderMonitoringTable();
+            });
+        }
+    }
+
+    /**
+     * Aba 4 (Gestão por Processos): Cronograma e Plano de Trabalho de Implementação das Melhorias
+     */
+    function renderImprovementSchedule() {
+        const tbody = document.getElementById('schedule-table-body');
+        if (!tbody || !state.data || !state.data.cronograma_melhorias) return;
+
+        const list = state.data.cronograma_melhorias.filter(item => {
+            if (state.scheduleFront !== 'Todas' && item.frente !== state.scheduleFront) return false;
+            if (state.scheduleStatus !== 'Todos' && item.status !== state.scheduleStatus) return false;
+            if (state.scheduleSearch) {
+                const q = state.scheduleSearch.toLowerCase();
+                const hit = item.id.toLowerCase().includes(q)
+                    || item.acao.toLowerCase().includes(q)
+                    || item.objetivo.toLowerCase().includes(q)
+                    || item.responsavel.toLowerCase().includes(q);
+                if (!hit) return false;
+            }
+            return true;
+        });
+
+        if (list.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="7" class="text-center py-4">Nenhuma ação de melhoria encontrada para o filtro selecionado.</td></tr>`;
+            return;
+        }
+
+        tbody.innerHTML = list.map(item => `
+            <tr>
+                <td><strong class="text-primary">${item.id}</strong></td>
+                <td><span class="table-front-tag">${item.frente}</span></td>
+                <td>
+                    <strong>${item.acao}</strong>
+                    <div class="table-sub-meta">${item.objetivo}</div>
+                </td>
+                <td class="text-muted">${item.etapa}</td>
+                <td><span class="schedule-period-badge"><i class="fa-regular fa-calendar"></i> ${item.prazo}</span></td>
+                <td class="text-muted">${item.responsavel}</td>
+                <td><span class="status-pill-sm status-${item.status.toLowerCase().replace(/\s+/g, '-')}">${item.status}</span></td>
+            </tr>
+        `).join('');
+    }
+
+    function setupScheduleFilters() {
+        const searchEl = document.getElementById('schedule-search');
+        const frontEl = document.getElementById('schedule-filter-front');
+        const statusEl = document.getElementById('schedule-filter-status');
+
+        if (searchEl) {
+            searchEl.addEventListener('input', (e) => {
+                state.scheduleSearch = e.target.value.trim();
+                renderImprovementSchedule();
+            });
+        }
+        if (frontEl) {
+            frontEl.addEventListener('change', (e) => {
+                state.scheduleFront = e.target.value;
+                renderImprovementSchedule();
+            });
+        }
+        if (statusEl) {
+            statusEl.addEventListener('change', (e) => {
+                state.scheduleStatus = e.target.value;
+                renderImprovementSchedule();
+            });
+        }
+    }
+
+    /**
+     * Seção Indicadores: Relação com os Indicadores Críticos (com link direto para os dashboards)
+     */
+    function renderCriticalIndicators() {
+        const tbody = document.getElementById('critical-indicators-body');
+        if (!tbody || !state.data || !state.data.indicadores_criticos) return;
+
+        const list = state.data.indicadores_criticos.filter(ind => {
+            if (state.criticalIndFront !== 'Todas' && ind.frente !== state.criticalIndFront) return false;
+            return true;
+        });
+
+        if (list.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="6" class="text-center py-4">Nenhum indicador crítico encontrado para a frente selecionada.</td></tr>`;
+            return;
+        }
+
+        tbody.innerHTML = list.map(ind => `
+            <tr>
+                <td>
+                    <div class="ind-name-cell">
+                        <span class="ind-code-tag">${ind.codigo}</span>
+                        <strong>${ind.nome}</strong>
+                    </div>
+                    <div class="table-sub-meta"><strong>Meta:</strong> ${ind.meta} · <strong>Evidência:</strong> ${ind.evidencia}</div>
+                </td>
+                <td><span class="table-front-tag">${ind.frente}</span></td>
+                <td class="criterion-cell">${ind.criterio_mensuracao}</td>
+                <td><span class="periodicity-badge"><i class="fa-solid fa-repeat"></i> ${ind.periodicidade}</span></td>
+                <td class="text-muted">${ind.responsavel}</td>
+                <td>
+                    <a href="${ind.painel_url}" target="_blank" rel="noopener noreferrer" class="btn btn-xs btn-primary ind-dash-link" title="Abrir ${ind.painel_nome} em nova aba">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> ${ind.painel_nome}
+                    </a>
+                </td>
+            </tr>
+        `).join('');
+    }
+
+    function setupCriticalIndicatorFilters() {
+        const frontEl = document.getElementById('critical-ind-filter-front');
+        if (frontEl) {
+            frontEl.addEventListener('change', (e) => {
+                state.criticalIndFront = e.target.value;
+                renderCriticalIndicators();
+            });
+        }
+    }
+
+    /**
+     * Seção Relatórios: Painel de Monitoramento dos Indicadores (Evidenciado dos Dashboards)
+     */
+    function renderIndicatorEvidencePanel() {
+        const grid = document.getElementById('indicator-evidence-grid');
+        if (!grid || !state.data || !state.data.indicadores_criticos) return;
+
+        const featured = state.data.indicadores_criticos.filter(i => i.destaque_painel);
+        const items = featured.length > 0 ? featured : state.data.indicadores_criticos.slice(0, 6);
+
+        grid.innerHTML = items.map(ind => `
+            <div class="indicator-evidence-card">
+                <div class="ind-ev-top">
+                    <span class="process-front-tag front-${ind.frente.toLowerCase().replace(/[^a-z0-9]/g, '-')}">${ind.frente}</span>
+                    <span class="ind-ev-period"><i class="fa-solid fa-repeat"></i> ${ind.periodicidade}</span>
+                </div>
+                <div class="ind-ev-value">${ind.valor_evidenciado}</div>
+                <h4 class="ind-ev-title">${ind.nome}</h4>
+                <p class="ind-ev-desc">${ind.criterio_mensuracao}</p>
+                <div class="ind-ev-meta">
+                    <div><i class="fa-solid fa-bullseye"></i> <strong>Meta:</strong> ${ind.meta}</div>
+                    <div><i class="fa-solid fa-building-user"></i> <strong>Responsável:</strong> ${ind.responsavel}</div>
+                    <div><i class="fa-solid fa-file-circle-check"></i> <strong>Evidência:</strong> ${ind.evidencia}</div>
+                </div>
+                <div class="ind-ev-action">
+                    <a href="${ind.painel_url}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
+                        <i class="fa-solid fa-chart-line"></i> Abrir ${ind.painel_nome}
+                    </a>
+                </div>
+            </div>
+        `).join('');
     }
 
     /**
