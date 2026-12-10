@@ -2641,6 +2641,528 @@ img {
 }
 
 /* ==========================================================================
+   MONITORAMENTO DE PROCESSOS, HISTÓRICO DE VERSÕES, CRONOGRAMA,
+   INDICADORES CRÍTICOS E DOCUMENTO ÚNICO DE GESTÃO DE RISCOS
+   ========================================================================== */
+
+/* Status adicionais (com e sem acento para consistência total) */
+.status-em-andamento { background: #ffedd5; color: #c2410c; }
+.status-planejado { background: #f1f5f9; color: #475569; }
+.status-concluído, .status-concluido { background: #dcfce7; color: #15803d; }
+.status-em-documentação { background: #ede9fe; color: #7c3aed; }
+.status-aguardando-validação { background: #ffe4e6; color: #e11d48; }
+.status-em-implantação { background: #ffedd5; color: #c2410c; }
+.status-em-revisão { background: #cffafe; color: #0891b2; }
+
+/* Pills de Versão, Próxima Revisão e Periodicidade */
+.version-pill {
+    display: inline-block;
+    font-family: var(--font-heading);
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 0.2rem 0.55rem;
+    border-radius: 6px;
+    background: #eff6ff;
+    color: var(--primary-blue);
+    border: 1px solid #bfdbfe;
+    white-space: nowrap;
+}
+
+.next-review-pill {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    background: #ecfeff;
+    color: #0e7490;
+    border: 1px solid #a5f3fc;
+    white-space: nowrap;
+}
+
+.schedule-period-badge,
+.periodicity-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 0.25rem 0.6rem;
+    border-radius: 6px;
+    background: #f1f5f9;
+    color: var(--primary-navy);
+    white-space: nowrap;
+}
+
+.table-sub-meta {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 0.25rem;
+    line-height: 1.4;
+}
+
+.criterion-cell {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    line-height: 1.45;
+    min-width: 220px;
+}
+
+/* Rotina de Monitoramento dos Processos (Aba 3) */
+.monitoring-routine-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-top: 4px solid var(--primary-blue);
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.routine-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: #dbeafe;
+    color: var(--primary-blue);
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    margin-bottom: 0.75rem;
+}
+
+.routine-header h3 {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--primary-navy);
+    margin-bottom: 0.5rem;
+}
+
+.routine-header p {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+.routine-criteria-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+}
+
+.routine-criterion-card {
+    background: #f8fafc;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 1.15rem;
+    transition: var(--transition);
+}
+
+.routine-criterion-card:hover {
+    border-color: #93c5fd;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+.criterion-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    background: #dbeafe;
+    color: var(--primary-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.routine-criterion-card h4 {
+    font-family: var(--font-heading);
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--primary-navy);
+    margin-bottom: 0.35rem;
+}
+
+.routine-criterion-card p {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    line-height: 1.45;
+    margin: 0;
+}
+
+/* Tabela de Monitoramento e Expansão de Histórico de Versões */
+.monitor-actions-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-width: 118px;
+}
+
+.toggle-history-btn.active {
+    background: var(--primary-blue);
+    color: #ffffff;
+    border-color: var(--primary-blue);
+}
+
+.history-detail-row td {
+    background: #f8fafc !important;
+    padding: 0 !important;
+}
+
+.inline-history-card {
+    padding: 1.15rem 1.5rem;
+    border-top: 2px solid #bfdbfe;
+    border-bottom: 2px solid #bfdbfe;
+    background: #f8fafc;
+}
+
+.inline-history-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 0.85rem;
+    font-size: 0.86rem;
+    color: var(--primary-navy);
+}
+
+.inline-history-next {
+    font-size: 0.8rem;
+    color: #0e7490;
+    background: #ecfeff;
+    padding: 0.25rem 0.65rem;
+    border-radius: 6px;
+    border: 1px solid #a5f3fc;
+}
+
+.inline-history-table,
+.modal-version-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+    font-size: 0.8rem;
+}
+
+.inline-history-table th,
+.modal-version-table th {
+    background: #eff6ff;
+    color: var(--primary-navy);
+    font-weight: 700;
+    text-align: left;
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid var(--border-color);
+    white-space: nowrap;
+}
+
+.inline-history-table td,
+.modal-version-table td {
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid #e2e8f0;
+    color: var(--text-secondary);
+    vertical-align: top;
+}
+
+/* Modal: Bloco de Monitoramento e Tabela de Histórico */
+.modal-monitoring-summary {
+    background: #f8fafc;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 0.9rem 1rem;
+    margin-bottom: 0.85rem;
+}
+
+.monitor-meta-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 0.65rem;
+}
+
+.monitor-meta-item {
+    font-size: 0.8rem;
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    padding: 0.28rem 0.65rem;
+    border-radius: 6px;
+    color: var(--primary-navy);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.monitor-meta-item.highlight {
+    background: #ecfeff;
+    border-color: #a5f3fc;
+    color: #0e7490;
+}
+
+.monitor-criterion-text {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin: 0;
+}
+
+.modal-version-table-wrap {
+    overflow-x: auto;
+    border-radius: 8px;
+}
+
+.modal-action-boxes.single-box {
+    grid-template-columns: 1fr;
+}
+
+/* Bloco Único Institucional: Gestão de Riscos dos Processos */
+.risk-single-doc-box {
+    margin-top: 2.75rem;
+    background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+    border: 1px solid #bfdbfe;
+    border-left: 5px solid var(--primary-blue);
+    border-radius: 12px;
+    padding: 1.75rem 2rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.risk-single-doc-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.75rem;
+    flex-wrap: wrap;
+}
+
+.risk-single-icon {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: var(--primary-blue);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    box-shadow: 0 6px 14px rgba(30, 58, 138, 0.2);
+}
+
+.risk-single-text {
+    flex: 1;
+    min-width: 260px;
+}
+
+.risk-single-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--primary-blue);
+    margin-bottom: 0.25rem;
+}
+
+.risk-single-text h3 {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--primary-navy);
+    margin-bottom: 0.45rem;
+}
+
+.risk-single-text p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    text-align: justify;
+    margin: 0;
+}
+
+.risk-single-action {
+    flex-shrink: 0;
+}
+
+/* Seção Indicadores: Relação com os Indicadores Críticos */
+.critical-indicators-box {
+    margin-top: 3rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.critical-indicators-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+}
+
+.critical-indicators-header h3 {
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--primary-navy);
+    margin: 0.35rem 0 0.4rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.critical-indicators-header p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    max-width: 740px;
+    margin: 0;
+}
+
+.ind-name-cell {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+}
+
+.ind-code-tag {
+    font-size: 0.7rem;
+    font-weight: 700;
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 0.15rem 0.45rem;
+    border-radius: 4px;
+}
+
+.ind-dash-link {
+    white-space: nowrap;
+}
+
+/* Seção Relatórios: Painel de Monitoramento dos Indicadores (Evidenciado) */
+.indicator-monitor-panel {
+    max-width: 1200px;
+    text-align: left;
+}
+
+.indicator-panel-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.indicator-panel-header .results-title {
+    margin-top: 0.4rem;
+    margin-bottom: 0.5rem;
+}
+
+.indicator-panel-subtitle {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.indicator-evidence-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.35rem;
+}
+
+.indicator-evidence-card {
+    background: #f8fafc;
+    border: 1px solid var(--border-color);
+    border-top: 4px solid var(--accent-blue);
+    border-radius: 10px;
+    padding: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: var(--transition);
+}
+
+.indicator-evidence-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: #93c5fd;
+}
+
+.ind-ev-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.ind-ev-period {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.ind-ev-value {
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--primary-blue);
+    line-height: 1.15;
+    margin-bottom: 0.45rem;
+}
+
+.ind-ev-title {
+    font-family: var(--font-heading);
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--primary-navy);
+    margin-bottom: 0.5rem;
+    line-height: 1.35;
+}
+
+.ind-ev-desc {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin-bottom: 1rem;
+    flex-grow: 1;
+}
+
+.ind-ev-meta {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 0.7rem 0.8rem;
+    font-size: 0.77rem;
+    color: var(--text-secondary);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-bottom: 1rem;
+}
+
+.ind-ev-meta i {
+    color: var(--accent-blue);
+    width: 14px;
+    text-align: center;
+}
+
+.ind-ev-action .btn {
+    width: 100%;
+    justify-content: center;
+}
+
+/* ==========================================================================
    ANIMAÇÕES & MEDIA QUERIES
    ========================================================================== */
 @keyframes fadeIn {
@@ -2722,4 +3244,25 @@ img {
     .compact-modal { max-height: 95vh; }
     .modal-header { padding: 1rem 1.25rem; }
     .compact-modal-body { padding: 1.25rem; }
+
+    .monitoring-routine-box,
+    .critical-indicators-box,
+    .risk-single-doc-box {
+        padding: 1.25rem;
+    }
+
+    .risk-single-doc-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .risk-single-action,
+    .risk-single-action .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .indicator-evidence-grid {
+        grid-template-columns: 1fr;
+    }
 }
