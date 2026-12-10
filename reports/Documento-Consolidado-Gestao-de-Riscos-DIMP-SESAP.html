@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documento Consolidado de Gestão de Riscos — Projeto DIMP SESAP/RN</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --navy: #0a1632;
+            --blue: #1e3a8a;
+            --accent: #2563eb;
+            --teal: #0f766e;
+            --text: #1e293b;
+            --muted: #475569;
+            --border: #cbd5e1;
+            --bg-soft: #f8fafc;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background: #eef2f6;
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+
+        .doc-toolbar {
+            max-width: 1020px;
+            margin: 0 auto 1rem auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .toolbar-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.65rem 1.2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            background: #ffffff;
+            color: var(--navy);
+            transition: all 0.2s ease;
+        }
+
+        .toolbar-btn.primary {
+            background: var(--blue);
+            color: #ffffff;
+            border-color: var(--blue);
+        }
+
+        .toolbar-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
+        }
+
+        .document-sheet {
+            max-width: 1020px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+
+        .doc-header {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+            color: #ffffff;
+            padding: 2.25rem 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .doc-header-info {
+            flex: 1;
+            min-width: 260px;
+        }
+
+        .doc-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            background: rgba(255, 255, 255, 0.16);
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            margin-bottom: 0.75rem;
+        }
+
+        .doc-header h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.65rem;
+            line-height: 1.25;
+            margin-bottom: 0.5rem;
+        }
+
+        .doc-header p {
+            font-size: 0.92rem;
+            color: #dbeafe;
+        }
+
+        .doc-logo {
+            height: 76px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 0.5rem;
+            border-radius: 10px;
+        }
+
+        .doc-meta-bar {
+            background: var(--bg-soft);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 2.5rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 0.75rem 1.5rem;
+            font-size: 0.84rem;
+        }
+
+        .meta-field strong {
+            display: block;
+            color: var(--navy);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .doc-content {
+            padding: 2.25rem 2.5rem;
+        }
+
+        .doc-section {
+            margin-bottom: 2.25rem;
+        }
+
+        .doc-section h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.18rem;
+            color: var(--navy);
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .doc-section h2 i {
+            color: var(--accent);
+        }
+
+        .doc-section p {
+            font-size: 0.94rem;
+            color: var(--muted);
+            text-align: justify;
+            margin-bottom: 0.85rem;
+        }
+
+        .principles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .principle-item {
+            background: var(--bg-soft);
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid var(--accent);
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .principle-item h3 {
+            font-size: 0.9rem;
+            color: var(--navy);
+            margin-bottom: 0.35rem;
+        }
+
+        .principle-item p {
+            font-size: 0.82rem;
+            margin: 0;
+            text-align: left;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            margin-top: 1rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.83rem;
+        }
+
+        th {
+            background: var(--navy);
+            color: #ffffff;
+            text-align: left;
+            padding: 0.75rem 0.8rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 0.8rem;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: top;
+            color: var(--text);
+        }
+
+        tr:nth-child(even) td {
+            background: #f8fafc;
+        }
+
+        .front-pill {
+            display: inline-block;
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 0.2rem 0.55rem;
+            border-radius: 999px;
+            background: #dbeafe;
+            color: var(--blue);
+            white-space: nowrap;
+        }
+
+        .cat-text {
+            display: block;
+            font-size: 0.74rem;
+            color: var(--muted);
+            margin-top: 0.25rem;
+        }
+
+        .doc-footer {
+            background: var(--bg-soft);
+            border-top: 1px solid var(--border);
+            padding: 1.25rem 2.5rem;
+            font-size: 0.8rem;
+            color: var(--muted);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        @media print {
+            body {
+                background: #ffffff;
+                padding: 0;
+            }
+            .doc-toolbar {
+                display: none;
+            }
+            .document-sheet {
+                box-shadow: none;
+                border: none;
+                border-radius: 0;
+            }
+            .doc-header {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            th {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="doc-toolbar">
+        <a href="../index.html#gestao-processos" class="toolbar-btn"><i class="fa-solid fa-arrow-left"></i> Voltar ao Portal DIMP</a>
+        <button onclick="window.print()" class="toolbar-btn primary"><i class="fa-solid fa-print"></i> Imprimir / Salvar em PDF</button>
+    </div>
+
+    <article class="document-sheet">
+        <header class="doc-header">
+            <div class="doc-header-info">
+                <span class="doc-tag">Governança &amp; Controles Internos · Documento Único</span>
+                <h1>Documento Consolidado de Gestão de Riscos dos Processos</h1>
+                <p>Projeto DIMP SESAP/RN — Desenvolvimento, Implantação e Modernização de Processos da Secretaria de Estado da Saúde Pública do RN</p>
+            </div>
+            <img src="../images/logo-projeto.png" alt="Logo DIMP SESAP/RN" class="doc-logo">
+        </header>
+
+        <div class="doc-meta-bar">
+            <div class="meta-field">
+                <strong>Código Documental</strong>
+                DIMP-GR-001 (Consolidado)
+            </div>
+            <div class="meta-field">
+                <strong>Versão &amp; Atualização</strong>
+                Versão 1.0 · Dezembro/2026
+            </div>
+            <div class="meta-field">
+                <strong>Próxima Revisão Prevista</strong>
+                Dezembro/2028 (Ciclo Bienal — 2 anos)
+            </div>
+            <div class="meta-field">
+                <strong>Abrangência</strong>
+                6 Frentes Institucionais da SESAP/RN
+            </div>
+        </div>
+
+        <main class="doc-content">
+            <section class="doc-section">
+                <h2><i class="fa-solid fa-shield-halved"></i> 1. Contextualização e Finalidade</h2>
+                <p>O presente documento consolida, em instrumento único e estruturado, os principais riscos operacionais, contratuais, financeiros, assistenciais, trabalhistas e tecnológicos identificados ao longo do mapeamento e diagnóstico dos processos da Secretaria de Estado da Saúde Pública do Rio Grande do Norte (SESAP/RN), conduzidos no âmbito do Projeto DIMP em parceria com a Universidade Federal do Rio Grande do Norte (UFRN).</p>
+                <p>Seu objetivo é oferecer às unidades gestoras, fiscais de contratos, coordenadorias e instâncias de controle interno uma referência unificada para prevenção de falhas, fortalecimento da rastreabilidade, conformidade com a Lei nº 14.133/2021 e continuidade segura dos serviços públicos de saúde.</p>
+
+                <div class="principles-grid">
+                    <div class="principle-item">
+                        <h3>Integração com Processos</h3>
+                        <p>Cada risco está diretamente vinculado aos fluxos mapeados e aos POPs das seis frentes de trabalho.</p>
+                    </div>
+                    <div class="principle-item">
+                        <h3>Controles Preventivos</h3>
+                        <p>Priorização de checklists, validações sistêmicas, automações (RPA) e cláusulas de SLA/IMR.</p>
+                    </div>
+                    <div class="principle-item">
+                        <h3>Governança e Auditoria</h3>
+                        <p>Apoio contínuo à integridade pública, transparência e prestação de contas perante órgãos de controle.</p>
+                    </div>
+                    <div class="principle-item">
+                        <h3>Revisão Bienal e Sob Demanda</h3>
+                        <p>Atualização periódica a cada 2 anos ou diante de mudanças hierárquicas, legais ou de sistemas.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="doc-section">
+                <h2><i class="fa-solid fa-list-check"></i> 2. Consolidação Geral dos Riscos e Controles Internos por Frente</h2>
+                <p>A tabela a seguir reúne de forma consolidada os eventos de risco mapeados nas frentes de Compras, Aquisições, Manutenção, Terceirizados, Custos e Sistemas, juntamente com suas causas principais, consequências, controles existentes, ações de tratamento e unidades responsáveis.</p>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Frente / Processo</th>
+                                <th>Evento de Risco</th>
+                                <th>Causa Principal</th>
+                                <th>Consequência</th>
+                                <th>Controles Existentes e Ações de Tratamento</th>
+                                <th>Unidade Responsável</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>RSK-001</strong></td>
+                                <td><span class="front-pill">Compras</span><span class="cat-text">COM-001 · Contratações e PCA</span></td>
+                                <td>Sobrepreço, retrabalho ou atraso na instrução de pesquisas de preços e contratações do PCA</td>
+                                <td>Dependência de planilhas manuais intermediárias, ausência de POP padronizado e baixa integração com o PNCP/Compras.gov.br</td>
+                                <td>Prejuízo financeiro ao erário, compras emergenciais recorrentes e risco de apontamentos em auditorias</td>
+                                <td>Uso obrigatório do Painel de Preços oficial, integração PNCP–Compras.gov.br (FITradeoff), Dashboard PCA e rotina formal de governança com reuniões periódicas</td>
+                                <td>Central de Compras / Assessoria Jurídica</td>
+                            </tr>
+                            <tr>
+                                <td><strong>RSK-002</strong></td>
+                                <td><span class="front-pill">Aquisições</span><span class="cat-text">AQU-001 / AQU-006 · Estoque e SIPAC</span></td>
+                                <td>Acúmulo de notas fiscais sem recebimento definitivo (backlog), estoques fantasmas e perda de insumos por vencimento</td>
+                                <td>Subutilização do módulo Almoxarifado do SIPAC, defasagem no cadastro estrutural das 56 unidades e controles paralelos manuais</td>
+                                <td>Baixa acurácia de inventário, desabastecimento de unidades hospitalares e risco de descarte de insumos essenciais</td>
+                                <td>Monitoramento quinzenal com RPA Certifica-Nota e RPA Giro-Estoque, sinalização Andon no Dashboard de Aquisições, saneamento do backlog e capacitação das unidades críticas</td>
+                                <td>Coordenadoria de Aquisições e Suprimentos (CAS) / Almoxarifado Central</td>
+                            </tr>
+                            <tr>
+                                <td><strong>RSK-003</strong></td>
+                                <td><span class="front-pill">Manutenção</span><span class="cat-text">MAN-001 / MAN-004 · Equipamentos Hospitalares</span></td>
+                                <td>Parada prolongada de equipamentos médico-hospitalares críticos e modelo de manutenção predominantemente reativo</td>
+                                <td>Heterogeneidade das cláusulas contratuais, falta de registro padronizado de intervenções e ausência de indicadores objetivos (SLA/KPI)</td>
+                                <td>Comprometimento da continuidade assistencial, bloqueio de leitos críticos e elevação dos custos corretivos</td>
+                                <td>Implantação piloto da Minuta Contratual Padrão (Lei nº 14.133/2021) com PCM, metas de SLA/MTTR/Disponibilidade e pagamento vinculado ao IMR com glosas objetivas</td>
+                                <td>Engenharia Clínica / Hemonorte / Fiscais Técnicos</td>
+                            </tr>
+                            <tr>
+                                <td><strong>RSK-004</strong></td>
+                                <td><span class="front-pill">Terceirizados</span><span class="cat-text">CUS-001 / CUS-002 · Mão de Obra Terceirizada</span></td>
+                                <td>Inconsistência na conferência de folhas de ponto, falhas na verificação de encargos trabalhistas e atraso no ciclo de pagamento</td>
+                                <td>Conferência descentralizada, elevado volume documental em PDF (FGTS, benefícios) e ausência de padronização nos atestos</td>
+                                <td>Risco de responsabilização subsidiária trabalhista, pagamentos indevidos sem glosa e risco de descontinuidade de serviços essenciais</td>
+                                <td>Uso do Bot Planilhas e do Extrator Universal (redução &gt;98% no tempo de tratamento), padronização de planilhas de ponto, retenção cautelar e capacitação contínua de fiscais</td>
+                                <td>Comissão de Gerenciamento de Contratos (CGC / DPCON) / CORSA</td>
+                            </tr>
+                            <tr>
+                                <td><strong>RSK-005</strong></td>
+                                <td><span class="front-pill">Custos</span><span class="cat-text">CUS-003 / CUS-004 · ApuraSUS e Custos</span></td>
+                                <td>Baixa visibilidade sobre a distribuição real dos custos hospitalares e ambulatoriais na rede estadual</td>
+                                <td>Morosidade burocrática na liberação de credenciais no sistema ApuraSUS e dispersão de dados financeiros entre unidades</td>
+                                <td>Alocação orçamentária subótima e dificuldade na identificação de desperdícios assistenciais e administrativos</td>
+                                <td>Encaminhamento formal junto ao Ministério da Saúde para regularização de acessos, capacitação técnica da equipe em gestão de custos (PNGC) e estruturação de painéis gerenciais</td>
+                                <td>Núcleo de Economia da Saúde / Secretaria Adjunta</td>
+                            </tr>
+                            <tr>
+                                <td><strong>RSK-006</strong></td>
+                                <td><span class="front-pill">Sistemas</span><span class="cat-text">SIS-001 / SIS-003 · Contratos.gov.br e SEI</span></td>
+                                <td>Fragmentação de dados contratuais, duplicidade de lançamentos e vulnerabilidades de rastreabilidade entre plataformas</td>
+                                <td>Operação isolada de sistemas legados, pendências técnicas de integração SEI–Contratos.gov.br e perfis de acesso não padronizados</td>
+                                <td>Retrabalho administrativo, divergência de saldos contratuais e baixa governança da informação</td>
+                                <td>Integração técnica Contratos.gov.br–SEI junto à COTIC/UGTSIC, adoção de logs automatizados, login seguro sem armazenamento de credenciais e estruturação da Unidade de Gestão de Contratos (DPCON)</td>
+                                <td>CTI / UGTSIC / COTIC / COADI</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="doc-section">
+                <h2><i class="fa-solid fa-arrows-rotate"></i> 3. Rotina de Monitoramento e Critérios de Revisão</h2>
+                <p>Este documento consolidado deve ser revisado ordinariamente a cada <strong>2 (dois) anos</strong>, em sincronia com o ciclo bienal de monitoramento dos processos mapeados da SESAP/RN. Revisões extraordinárias deverão ser realizadas sempre que ocorrer mudança na estrutura hierárquica da Secretaria, alteração substancial em processos ou legislações aplicáveis, inclusão ou exclusão de ferramentas e sistemas institucionais, ou identificação de novos eventos críticos em auditorias e reuniões do Comitê de Liderança (RCL).</p>
+            </section>
+        </main>
+
+        <footer class="doc-footer">
+            <span>Projeto BPM SESAP/RN — UFRN / Departamento de Engenharia de Produção (HEII) &amp; SESAP/RN</span>
+            <span>Documento Institucional de Consulta Pública · DIMP-GR-001</span>
+        </footer>
+    </article>
+</body>
+
+</html>
