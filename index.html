@@ -94,7 +94,7 @@
                 <div class="kpi-card">
                     <div class="kpi-icon"><i class="fa-solid fa-diagram-project"></i></div>
                     <div class="kpi-info">
-                        <span class="kpi-value" id="kpi-total-processos">31</span>
+                        <span class="kpi-value" id="kpi-total-processos">16</span>
                         <span class="kpi-label">Processos Mapeados</span>
                     </div>
                 </div>
@@ -108,8 +108,8 @@
                 <div class="kpi-card">
                     <div class="kpi-icon"><i class="fa-solid fa-book-bookmark"></i></div>
                     <div class="kpi-info">
-                        <span class="kpi-value" id="kpi-pops-disponiveis">10</span>
-                        <span class="kpi-label">POPs e Manuais</span>
+                        <span class="kpi-value" id="kpi-pops-disponiveis">9</span>
+                        <span class="kpi-label">Bases de Conhecimento</span>
                     </div>
                 </div>
                 <div class="kpi-card">
@@ -333,8 +333,6 @@
                     Terceirizados</button>
                 <button class="front-tab-btn" data-front="Sistemas"><i class="fa-solid fa-network-wired"></i>
                     Sistemas</button>
-                <button class="front-tab-btn" data-front="Históricos e Transversais"><i
-                        class="fa-solid fa-box-archive"></i> Históricos</button>
             </div>
 
             <!-- Barra de Filtros e Busca -->
@@ -442,10 +440,11 @@
                             <th>Nome do Processo</th>
                             <th>Frente</th>
                             <th>Unidade Responsável</th>
-                            <th>Nível</th>
                             <th>Mapeamento</th>
                             <th>Situação</th>
                             <th>Versão</th>
+                            <th>Atualização</th>
+                            <th>Próx. Revisão (2 anos)</th>
                             <th>Ação</th>
                         </tr>
                     </thead>
@@ -458,15 +457,15 @@
         </div>
     </section>
 
-    <!-- SECTION 04: GESTÃO POR PROCESSOS (2 ABAS: MODELOS DE DOCUMENTOS E POPS/MANUAIS) -->
+    <!-- SECTION 04: GESTÃO POR PROCESSOS (MODELOS, POPS/MANUAIS, MONITORAMENTO, CRONOGRAMA E RISCOS) -->
     <section class="section section-light" id="gestao-processos">
         <div class="container">
             <div class="section-header">
-                <span class="section-tag">Padronização &amp; Manuais</span>
+                <span class="section-tag">Padronização, Monitoramento &amp; Governança</span>
                 <h2 class="section-title">Gestão por Processos</h2>
                 <div class="section-divider"></div>
-                <p class="section-subtitle">Biblioteca oficial de modelos padronizados e coleção de Procedimentos
-                    Operacionais Padrão e Manuais desenvolvidos pelo projeto para a SESAP/RN.</p>
+                <p class="section-subtitle">Biblioteca oficial de modelos padronizados, POPs e Manuais, rotina de
+                    monitoramento com histórico de versões dos processos e cronograma de implementação das melhorias.</p>
             </div>
 
             <!-- Abas Principais da Seção -->
@@ -475,6 +474,10 @@
                     Modelos de Documentos</button>
                 <button class="section-tab-btn" data-tab="tab-pops"><i class="fa-solid fa-book-bookmark"></i> POPs e
                     Manuais da SESAP/RN</button>
+                <button class="section-tab-btn" data-tab="tab-monitoramento"><i class="fa-solid fa-clock-rotate-left"></i>
+                    Monitoramento e Histórico</button>
+                <button class="section-tab-btn" data-tab="tab-cronograma"><i class="fa-solid fa-calendar-check"></i>
+                    Cronograma de Melhorias</button>
             </div>
 
             <!-- ABA 1: MODELOS DE DOCUMENTOS -->
@@ -514,19 +517,168 @@
                             <option value="Custos">Custos</option>
                             <option value="Terceirizados">Terceirizados</option>
                             <option value="Sistemas">Sistemas</option>
-                            <option value="Históricos e Transversais">Históricos</option>
                         </select>
                         <select id="pops-filter-type" class="filter-select">
                             <option value="Todos">Todos os Tipos</option>
+                            <option value="Base de Conhecimento">Base de Conhecimento</option>
                             <option value="Procedimento Operacional Padrão">POPs</option>
                             <option value="Manual">Manuais</option>
-                            <option value="Caderno Técnico">Cadernos / Minutas</option>
                         </select>
                     </div>
                 </div>
 
                 <div class="pops-grid" id="pops-grid">
                     <!-- Injetado dinamicamente via JavaScript -->
+                </div>
+            </div>
+
+            <!-- ABA 3: MONITORAMENTO DOS PROCESSOS E HISTÓRICO DE VERSÕES -->
+            <div class="section-tab-panel" id="tab-monitoramento">
+                <!-- Rotina de Monitoramento e Critérios de Revisão -->
+                <div class="monitoring-routine-box">
+                    <div class="routine-header">
+                        <div>
+                            <span class="routine-badge"><i class="fa-solid fa-arrows-rotate"></i> Ciclo Ordinário Bienal · A cada 2 anos</span>
+                            <h3>Rotina de Monitoramento e Critérios de Revisão dos Processos</h3>
+                            <p>Todos os fluxos mapeados possuem controle formal de versão, data de atualização e previsão obrigatória de revisão a cada <strong>2 (dois) anos</strong>, além de revisões extraordinárias sempre que ocorrer algum dos gatilhos institucionais abaixo:</p>
+                        </div>
+                    </div>
+                    <div class="routine-criteria-grid">
+                        <div class="routine-criterion-card">
+                            <div class="criterion-icon"><i class="fa-solid fa-sitemap"></i></div>
+                            <h4>Estrutura Hierárquica</h4>
+                            <p>Reorganização de coordenadorias, criação de unidades (ex.: DPCON) ou alteração de competências e responsabilidades.</p>
+                        </div>
+                        <div class="routine-criterion-card">
+                            <div class="criterion-icon"><i class="fa-solid fa-diagram-project"></i></div>
+                            <h4>Mudança do Processo</h4>
+                            <p>Alteração de etapas, prazos, fluxos de aprovação ou atualização legal/normativa (ex.: Lei nº 14.133/2021).</p>
+                        </div>
+                        <div class="routine-criterion-card">
+                            <div class="criterion-icon"><i class="fa-solid fa-toolbox"></i></div>
+                            <h4>Inclusão ou Exclusão de Ferramenta</h4>
+                            <p>Adoção, integração ou descontinuação de sistemas e automações (SEI, SIPAC, Contratos.gov.br, RPA, BI, ApuraSUS).</p>
+                        </div>
+                        <div class="routine-criterion-card">
+                            <div class="criterion-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+                            <h4>Ponto Crítico de Revisão</h4>
+                            <p>Identificação de gargalos em indicadores, desvios em auditorias internas ou recomendações do Comitê de Liderança (RCL).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filtros do Cronograma de Monitoramento -->
+                <div class="docs-filter-bar">
+                    <div class="docs-search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="monitor-search"
+                            placeholder="Pesquisar processo por código, nome ou critério de revisão..."
+                            aria-label="Pesquisar no cronograma de monitoramento">
+                    </div>
+                    <div class="docs-filter-selects">
+                        <select id="monitor-filter-front" class="filter-select">
+                            <option value="Todas">Todas as Frentes</option>
+                            <option value="Compras">Compras</option>
+                            <option value="Aquisições">Aquisições</option>
+                            <option value="Manutenção">Manutenção</option>
+                            <option value="Terceirizados">Terceirizados</option>
+                            <option value="Custos">Custos</option>
+                            <option value="Sistemas">Sistemas</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Tabela Consolidada de Cronograma de Processos e Histórico de Versões -->
+                <div class="repo-table-container monitoring-table-wrap">
+                    <table class="repo-table monitoring-table" id="monitoring-table">
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Nome do Processo</th>
+                                <th>Frente</th>
+                                <th>Versão</th>
+                                <th>Data de Atualização</th>
+                                <th>Próxima Atualização (2 anos)</th>
+                                <th>Orientação / Critério de Revisão</th>
+                                <th>Histórico de Versões</th>
+                            </tr>
+                        </thead>
+                        <tbody id="monitoring-table-body">
+                            <!-- Injetado dinamicamente via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ABA 4: CRONOGRAMA E PLANO DE TRABALHO DE IMPLEMENTAÇÃO DAS MELHORIAS -->
+            <div class="section-tab-panel" id="tab-cronograma">
+                <div class="tab-intro-banner">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    <p>Cronograma e plano de trabalho estruturado para implementação das melhorias mapeadas nas seis
+                        frentes prioritárias do Projeto DIMP SESAP/RN, com metas, prazos, responsáveis e acompanhamento
+                        de execução.</p>
+                </div>
+
+                <div class="docs-filter-bar">
+                    <div class="docs-search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="schedule-search"
+                            placeholder="Pesquisar ação de melhoria, objetivo ou responsável..."
+                            aria-label="Pesquisar no cronograma de melhorias">
+                    </div>
+                    <div class="docs-filter-selects">
+                        <select id="schedule-filter-front" class="filter-select">
+                            <option value="Todas">Todas as Frentes</option>
+                            <option value="Compras">Compras</option>
+                            <option value="Aquisições">Aquisições</option>
+                            <option value="Manutenção">Manutenção</option>
+                            <option value="Terceirizados">Terceirizados</option>
+                            <option value="Custos">Custos</option>
+                            <option value="Sistemas">Sistemas</option>
+                        </select>
+                        <select id="schedule-filter-status" class="filter-select">
+                            <option value="Todos">Todas as Situações</option>
+                            <option value="Em andamento">Em andamento</option>
+                            <option value="Planejado">Planejado</option>
+                            <option value="Concluído">Concluído</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="repo-table-container">
+                    <table class="repo-table schedule-table" id="schedule-table">
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Frente</th>
+                                <th>Ação de Melhoria e Objetivo</th>
+                                <th>Etapa / Eixo</th>
+                                <th>Prazo Previsto</th>
+                                <th>Responsável</th>
+                                <th>Situação</th>
+                            </tr>
+                        </thead>
+                        <tbody id="schedule-table-body">
+                            <!-- Injetado dinamicamente via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- BLOCO ÚNICO INSTITUCIONAL: GESTÃO DE RISCOS DOS PROCESSOS -->
+            <div class="risk-single-doc-box" id="gestao-riscos">
+                <div class="risk-single-doc-content">
+                    <div class="risk-single-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <div class="risk-single-text">
+                        <span class="risk-single-tag">Governança &amp; Controles Internos</span>
+                        <h3>Gestão de Riscos dos Processos</h3>
+                        <p>A gestão de riscos no Projeto BPM SESAP/RN é conduzida de forma integrada ao mapeamento dos processos das seis frentes institucionais, com o propósito de prevenir falhas operacionais, contratuais, financeiras, assistenciais e tecnológicas, fortalecer os controles internos e apoiar a transparência pública. Todos os riscos mapeados, suas causas, controles existentes e ações de tratamento estão reunidos em um documento institucional único para consulta unificada.</p>
+                    </div>
+                    <div class="risk-single-action">
+                        <a href="reports/Documento-Consolidado-Gestao-de-Riscos-DIMP-SESAP.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                            <i class="fa-solid fa-file-shield"></i> Acessar Documento Único de Riscos
+                        </a>
+                    </div>
                 </div>
             </div>
 
@@ -613,6 +765,46 @@
                 </div>
             </div>
 
+            <!-- RELAÇÃO COM OS INDICADORES CRÍTICOS -->
+            <div class="critical-indicators-box" id="relacao-indicadores-criticos">
+                <div class="critical-indicators-header">
+                    <div>
+                        <span class="section-tag">Matriz de Monitoramento</span>
+                        <h3><i class="fa-solid fa-bullseye"></i> Relação com os Indicadores Críticos</h3>
+                        <p>Detalhamento dos indicadores críticos monitorados nos painéis do projeto, com respectivos critérios de mensuração, periodicidade, unidades responsáveis e acesso direto ao dashboard correspondente.</p>
+                    </div>
+                    <div class="critical-filter-wrap">
+                        <select id="critical-ind-filter-front" class="filter-select" aria-label="Filtrar indicadores críticos por frente">
+                            <option value="Todas">Todas as Frentes</option>
+                            <option value="Compras">Compras</option>
+                            <option value="Aquisições">Aquisições</option>
+                            <option value="Manutenção">Manutenção</option>
+                            <option value="Terceirizados">Terceirizados</option>
+                            <option value="Custos">Custos</option>
+                            <option value="Sistemas">Sistemas</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="repo-table-container">
+                    <table class="repo-table critical-indicators-table" id="critical-indicators-table">
+                        <thead>
+                            <tr>
+                                <th>Indicador</th>
+                                <th>Frente</th>
+                                <th>Critério de Mensuração</th>
+                                <th>Periodicidade</th>
+                                <th>Responsável</th>
+                                <th>Link do Painel</th>
+                            </tr>
+                        </thead>
+                        <tbody id="critical-indicators-body">
+                            <!-- Injetado dinamicamente via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
         </div>
     </section>
 
@@ -639,39 +831,15 @@
                 <!-- Injetado dinamicamente via JavaScript -->
             </div>
 
-            <!-- Principais Resultados Alcançados (Centralizados na Página) -->
-            <div class="results-delivered-box">
-                <h3 class="results-title"><i class="fa-solid fa-trophy"></i> Principais Resultados Alcançados na Prática
-                </h3>
-                <div class="results-cards-grid">
-                    <div class="result-box">
-                        <div class="result-number">60%</div>
-                        <h4>Redução no Lead Time de Folhas de Ponto</h4>
-                        <p>Redução do tempo total de conferência das folhas de ponto dos terceirizados de 38 para 15
-                            dias úteis com o VSM TO BE.</p>
-                    </div>
-                    <div class="result-box">
-                        <div class="result-number">95%</div>
-                        <h4>Ganho de Tempo no Inventário (RPA)</h4>
-                        <p>Automação robótica reduziu o tempo de consolidação do inventário hospitalar de 40 horas
-                            mensais para apenas 1.5 horas.</p>
-                    </div>
-                    <div class="result-box">
-                        <div class="result-number">R$ 480k</div>
-                        <h4>Efetividade em Glosas de Fiscalização</h4>
-                        <p>Mapeamento e padronização que asseguraram a correta retenção anual de postos não preenchidos
-                            na prestação de serviços.</p>
-                    </div>
-                    <div class="result-box">
-                        <div class="result-number">98%</div>
-                        <h4>Agilidade na Consolidação de Aquisições</h4>
-                        <p>RPA Certifica-Nota reduziu de ~8 horas (480 min) para 9 minutos a consolidação de notas fiscais e dados do SIPAC nas 56 unidades.</p>
-                    </div>
-                    <div class="result-box">
-                        <div class="result-number">37,5%</div>
-                        <h4>Redução no Tempo de Atesto de Terceirizados</h4>
-                        <p>Padronização piloto via planilha eletrônica reduziu o tempo de conferência de ponto e mitigou riscos em contratos de R$ 115 mi.</p>
-                    </div>
+            <!-- Painel de Monitoramento dos Indicadores (Evidenciado dos Dashboards) -->
+            <div class="results-delivered-box indicator-monitor-panel" id="painel-monitoramento-indicadores">
+                <div class="indicator-panel-header">
+                    <span class="section-tag">Evidências &amp; Dashboards</span>
+                    <h3 class="results-title"><i class="fa-solid fa-chart-column"></i> Painel de Monitoramento dos Indicadores (Evidenciado)</h3>
+                    <p class="indicator-panel-subtitle">Principais indicadores críticos consolidados diretamente dos painéis analíticos e evidenciados nos relatórios oficiais do Projeto DIMP SESAP/RN.</p>
+                </div>
+                <div class="indicator-evidence-grid" id="indicator-evidence-grid">
+                    <!-- Injetado dinamicamente via JavaScript a partir dos indicadores críticos dos dashboards -->
                 </div>
             </div>
 
@@ -1025,7 +1193,7 @@
         <div class="footer-bottom-bar">
             <div class="container footer-bottom-container">
                 <p>&copy; 2024-2026 Projeto BPM SESAP/RN · Todos os direitos reservados.</p>
-                <p class="footer-update-tag">Última atualização: Novembro de 2024 · Versão 2.7</p>
+                <p class="footer-update-tag">Última atualização: Dezembro de 2026 · Versão 3.0</p>
             </div>
         </div>
     </footer>
@@ -1063,7 +1231,7 @@
                 </div>
 
                 <!-- 3. Caixas de Destaque Lado a Lado: Fluxograma e Base de Conhecimento -->
-                <div class="modal-action-boxes">
+                <div class="modal-action-boxes" id="modal-action-boxes">
                     <!-- Caixa 1: Fluxograma do Processo (Somente UM link de "Acessar Fluxograma") -->
                     <div class="modal-action-box box-flowchart">
                         <div class="box-icon"><i class="fa-solid fa-diagram-project"></i></div>
@@ -1077,8 +1245,8 @@
                         </div>
                     </div>
 
-                    <!-- Caixa 2: Base de Conhecimento -->
-                    <div class="modal-action-box box-knowledge">
+                    <!-- Caixa 2: Base de Conhecimento (exibida somente quando há documento anexo) -->
+                    <div class="modal-action-box box-knowledge" id="modal-knowledge-box">
                         <div class="box-icon"><i class="fa-solid fa-book-open-reader"></i></div>
                         <div class="box-content">
                             <h3 class="box-title">Base de Conhecimento</h3>
@@ -1098,7 +1266,31 @@
                     <p id="modal-process-norma" class="modal-text">Normas, leis e decretos relacionados...</p>
                 </div>
 
-                <!-- 5. Situação de Validação -->
+                <!-- 5. Monitoramento, Critério de Revisão e Histórico de Versões -->
+                <div class="modal-info-card">
+                    <h3 class="modal-section-subtitle"><i class="fa-solid fa-clock-rotate-left"></i> Monitoramento e Histórico de Versões</h3>
+                    <div class="modal-monitoring-summary" id="modal-monitoring-summary">
+                        <!-- Resumo de versão, data, próxima atualização (2 anos) e critério de revisão -->
+                    </div>
+                    <div class="modal-version-table-wrap">
+                        <table class="modal-version-table">
+                            <thead>
+                                <tr>
+                                    <th>Versão</th>
+                                    <th>Data</th>
+                                    <th>Descrição da Alteração</th>
+                                    <th>Motivação / Critério</th>
+                                    <th>Responsável</th>
+                                </tr>
+                            </thead>
+                            <tbody id="modal-version-history-body">
+                                <!-- Histórico de versões injetado via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 6. Situação de Validação -->
                 <div class="modal-status-footer-row">
                     <span class="status-footer-label">Situação de Validação:</span>
                     <span class="status-pill" id="modal-status-footer-pill">Validado</span>

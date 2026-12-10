@@ -1,700 +1,529 @@
 import json
 import os
 
-# 1. PROCESSOS DAS CINCO FRENTES + HISTÓRICOS
+# 1. PROCESSOS DO REPOSITÓRIO (APENAS PROCESSOS COM BASE DE CONHECIMENTO PRONTA + EXCEÇÃO DE TERCEIRIZADOS)
 processos = [
-    # COMPRAS
+    # =========================================================================
+    # FRENTE DE COMPRAS (7 processos: 4 do Macroprocesso Licitatório + 3 do PCA)
+    # =========================================================================
     {
         "codigo": "COM-001",
-        "nome": "Dispensa de Licitação com Contrato",
-        "frente": "Compras",
-        "frentes_relacionadas": ["Compras", "Sistemas"],
-        "unidade": "Central de Compras / Coordenadoria de Compras — SESAP",
-        "nivel": "Tático",
-        "descricao": "Procedimento administrativo de contratação direta por dispensa de licitação fundamentado na Lei nº 14.133/2021, que culmina na formalização de instrumento contratual.",
-        "escopo": "Inicia na formalização da demanda pela unidade requisitante (DFD e ETP) e encerra na publicação do extrato do contrato e envio para fiscalização.",
-        "objetivo": "Padronizar o rito processual e instrução técnica para dispensas de licitação que exigem formalização contratual, assegurando conformidade legal, celeridade e transparência.",
-        "has_as_is": True,
-        "has_to_be": True,
-        "has_pop": True,
-        "status": "Validado",
-        "sistema": "SEI / SIPAC / Contratos.gov.br",
-        "versao": "2.0",
-        "ultima_atualizacao": "2024-09",
-        "link_fluxograma_as_is": "https://pipolo-lab.github.io/Processos-Licitatorios/",
-        "link_fluxograma_to_be": "https://pipolo-lab.github.io/Processos-Licitatorios/",
-        "link_base_conhecimento": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf#page=48",
-        "base_normativa": "Lei Federal nº 14.133/2021, art. 75; Decreto Estadual nº 31.112/2021; Instrução Normativa SESAP nº 02/2023."
-    },
-    {
-        "codigo": "COM-002",
-        "nome": "Dispensa de Licitação sem Contrato",
+        "nome": "Dispensa de Licitação",
         "frente": "Compras",
         "frentes_relacionadas": ["Compras"],
-        "unidade": "Central de Compras / Coordenadoria de Compras — SESAP",
+        "unidade": "SESAP/RN — Unidades Demandantes, UNIL, Assessoria Jurídica e Setores de Compras",
         "nivel": "Tático",
-        "descricao": "Processo simplificado de dispensa de licitação para compras de pronta entrega ou pequenos serviços substituídos por termo de empenho ou ordem de fornecimento.",
-        "escopo": "Desde o requerimento simplificado até a emissão e entrega da Nota de Empenho ao fornecedor homologado.",
-        "objetivo": "Agilizar contratações de pronta entrega com substituição do termo formal de contrato por nota de empenho ou instrumento hábil equivalente.",
+        "descricao": "Subprocesso do Macroprocesso de Processos Licitatórios destinado à contratação direta por dispensa de licitação, com instrução de DFD, pesquisa mercadológica, análise jurídica, conformidade, publicação no DOE/PNCP e empenho.",
+        "escopo": "Abrange desde o levantamento da demanda e formalização no SEI até o parecer jurídico, despacho decisório, publicação e emissão de empenho/contrato.",
+        "objetivo": "Padronizar o rito de contratação direta por dispensa de licitação conforme a Lei nº 14.133/2021, garantindo conformidade legal, rastreabilidade e celeridade.",
         "has_as_is": True,
         "has_to_be": False,
         "has_pop": True,
         "status": "Validado",
-        "sistema": "SEI / SIPAC",
-        "versao": "1.2",
-        "ultima_atualizacao": "2024-08",
+        "sistema": "SEI / SIPAC / PNCP",
+        "versao": "1.0",
+        "ultima_atualizacao": "2026-11-19",
         "link_fluxograma_as_is": "https://pipolo-lab.github.io/Processos-Licitatorios/",
         "link_fluxograma_to_be": None,
-        "link_base_conhecimento": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf#page=50",
-        "base_normativa": "Lei Federal nº 14.133/2021, art. 95, inciso I."
+        "link_base_conhecimento": "reports/Base de Conhecimento - Macroprocesso de Processos Licitatorios SESAP-RN.pdf",
+        "base_normativa": "Lei Federal nº 14.133/2021 (arts. 72 e 75); Decreto Estadual RN nº 32.449/2023; Lei Complementar nº 101/2000; Lei nº 4.320/1964.",
+        "historico_versoes": [
+            {
+                "versao": "1.0",
+                "data": "19/11/2026",
+                "alteracao": "Publicação oficial da Base de Conhecimento do Macroprocesso de Processos Licitatórios (Dispensa de Licitação) com fluxo de atividades, indicadores e riscos.",
+                "motivacao": "Formalização institucional da Base de Conhecimento",
+                "responsavel": "Central de Compras / UNIL — SESAP/RN"
+            }
+        ]
     },
     {
-        "codigo": "COM-003",
+        "codigo": "COM-002",
         "nome": "Pregão Eletrônico e Registro de Preços",
         "frente": "Compras",
         "frentes_relacionadas": ["Compras"],
-        "unidade": "Central de Compras / Coordenadoria de Compras — SESAP",
+        "unidade": "SESAP/RN — Unidades Demandantes, UNIL, Assessoria Jurídica e Setores de Compras",
         "nivel": "Estratégico",
-        "descricao": "Modalidade obrigatória para aquisição de bens e serviços comuns, visando a formalização de Ata de Registro de Preços para fornecimento continuado à rede de saúde.",
-        "escopo": "Desde a consolidação das necessidades anuais e elaboração do edital até a assinatura e publicação da Ata de Registro de Preços.",
-        "objetivo": "Garantir economicidade em escala e abastecimento contínuo das unidades de saúde por meio de atas de registro de preços vigentes.",
+        "descricao": "Subprocesso do Macroprocesso de Processos Licitatórios voltado à aquisição de bens e serviços comuns via Pregão Eletrônico, abrangendo preparação, pesquisa mercadológica, análise jurídica, disputa, conformidade (UCI), empenho e publicação no DOE/PNCP.",
+        "escopo": "Da elaboração do DFD e consolidação de requisitos até a assinatura, publicação no DOE/PNCP e encaminhamento para gestão do contrato.",
+        "objetivo": "Garantir economicidade em escala, transparência e conformidade jurídica na condução de pregões eletrônicos na SESAP/RN.",
         "has_as_is": True,
         "has_to_be": False,
         "has_pop": True,
         "status": "Validado",
         "sistema": "SEI / Compras.gov.br / PNCP",
-        "versao": "1.5",
-        "ultima_atualizacao": "2024-07",
+        "versao": "1.0",
+        "ultima_atualizacao": "2026-11-19",
         "link_fluxograma_as_is": "https://pipolo-lab.github.io/Processos-Licitatorios/",
         "link_fluxograma_to_be": None,
-        "link_base_conhecimento": "reports/Relatório Parcial Projeto DIMP SESAP.pdf#page=45",
-        "base_normativa": "Lei Federal nº 14.133/2021; Decreto Estadual nº 31.112/2021."
+        "link_base_conhecimento": "reports/Base de Conhecimento - Macroprocesso de Processos Licitatorios SESAP-RN.pdf",
+        "base_normativa": "Lei Federal nº 14.133/2021 (arts. 17, 18 e 28); Decreto Estadual RN nº 32.449/2023; Lei Complementar nº 101/2000; Lei nº 4.320/1964.",
+        "historico_versoes": [
+            {
+                "versao": "1.0",
+                "data": "19/11/2026",
+                "alteracao": "Publicação oficial da Base de Conhecimento do Macroprocesso de Processos Licitatórios (Pregão Eletrônico) com fluxograma BPMN, indicadores e matriz de riscos.",
+                "motivacao": "Formalização institucional da Base de Conhecimento",
+                "responsavel": "Central de Compras / UNIL — SESAP/RN"
+            }
+        ]
+    },
+    {
+        "codigo": "COM-003",
+        "nome": "Credenciamento de Serviços de Saúde",
+        "frente": "Compras",
+        "frentes_relacionadas": ["Compras"],
+        "unidade": "SESAP/RN — Unidades Demandantes, UNIL, GCON e Assessoria Jurídica",
+        "nivel": "Tático",
+        "descricao": "Subprocesso do Macroprocesso de Processos Licitatórios relativo ao procedimento auxiliar de credenciamento aberto de prestadores, abrangendo abertura no SEI, declaração orçamentária, minuta de edital e contrato, parecer jurídico, habilitação e publicação.",
+        "escopo": "Da abertura do processo no SEI com DFD, ETP, TR e análise de riscos até a publicação do resultado e comunicação à unidade demandante para contratação.",
+        "objetivo": "Estruturar e padronizar o fluxo de credenciamento de serviços essenciais de saúde complementar ao SUS no âmbito estadual.",
+        "has_as_is": True,
+        "has_to_be": False,
+        "has_pop": True,
+        "status": "Validado",
+        "sistema": "SEI / SIPAC / PNCP",
+        "versao": "1.0",
+        "ultima_atualizacao": "2026-11-19",
+        "link_fluxograma_as_is": "https://pipolo-lab.github.io/Processos-Licitatorios/",
+        "link_fluxograma_to_be": None,
+        "link_base_conhecimento": "reports/Base de Conhecimento - Macroprocesso de Processos Licitatorios SESAP-RN.pdf",
+        "base_normativa": "Lei Federal nº 14.133/2021 (arts. 78, I e 79); Decreto Estadual RN nº 32.449/2023; Lei Complementar nº 101/2000.",
+        "historico_versoes": [
+            {
+                "versao": "1.0",
+                "data": "19/11/2026",
+                "alteracao": "Publicação oficial da Base de Conhecimento do Macroprocesso de Processos Licitatórios (Credenciamento) com fluxograma BPMN, agentes, indicadores e riscos.",
+                "motivacao": "Formalização institucional da Base de Conhecimento",
+                "responsavel": "Central de Compras / UNIL — SESAP/RN"
+            }
+        ]
     },
     {
         "codigo": "COM-004",
-        "nome": "Credenciamento de Serviços de Saúde",
+        "nome": "Inexigibilidade de Licitação",
         "frente": "Compras",
-        "frentes_relacionadas": ["Compras", "Históricos e Transversais"],
-        "unidade": "Central de Compras / CORSA — SESAP",
+        "frentes_relacionadas": ["Compras"],
+        "unidade": "SESAP/RN — Unidades Demandantes, Setores de Compras, ASSEJUR, PGE e UCI",
         "nivel": "Tático",
-        "descricao": "Procedimento auxiliar de contratação para credenciamento aberto e contínuo de prestadores de serviços de saúde complementares ao SUS.",
-        "escopo": "Publicação do edital de credenciamento permanente, habilitação documental, vistoria e convocação por rodízio ou escolha do usuário.",
-        "objetivo": "Credenciar prestadores de serviços médicos e diagnósticos para suprir a demanda da rede estadual com tabela padronizada de remuneração pública.",
+        "descricao": "Subprocesso do Macroprocesso de Processos Licitatórios aplicável às contratações diretas por inviabilidade de competição, contemplando instrução documental, pesquisa de preços, disponibilidade orçamentária, parecer jurídico, conformidade e publicação no DOE/PNCP.",
+        "escopo": "Do recebimento da demanda com carta de exclusividade e justificativa até a publicação da inexigibilidade no DOE/PNCP, empenho e comunicação ao TCE.",
+        "objetivo": "Assegurar rigor jurídico, conformidade documental e rastreabilidade nos procedimentos de inexigibilidade de licitação.",
         "has_as_is": True,
         "has_to_be": False,
         "has_pop": True,
         "status": "Validado",
-        "sistema": "SEI / SIPAC",
+        "sistema": "SEI / SIPAC / PNCP",
         "versao": "1.0",
-        "ultima_atualizacao": "2024-04",
+        "ultima_atualizacao": "2026-11-19",
         "link_fluxograma_as_is": "https://pipolo-lab.github.io/Processos-Licitatorios/",
         "link_fluxograma_to_be": None,
-        "link_base_conhecimento": "reports/Relatório Parcial Projeto DIMP SESAP.pdf#page=46",
-        "base_normativa": "Lei Federal nº 14.133/2021, art. 79; Portarias Ministeriais de Saúde."
+        "link_base_conhecimento": "reports/Base de Conhecimento - Macroprocesso de Processos Licitatorios SESAP-RN.pdf",
+        "base_normativa": "Lei Federal nº 14.133/2021 (arts. 72 e 74); Decreto Estadual RN nº 32.449/2023; Lei nº 4.320/1964.",
+        "historico_versoes": [
+            {
+                "versao": "1.0",
+                "data": "19/11/2026",
+                "alteracao": "Publicação oficial da Base de Conhecimento do Macroprocesso de Processos Licitatórios (Inexigibilidade de Licitação) com fluxograma BPMN e controles.",
+                "motivacao": "Formalização institucional da Base de Conhecimento",
+                "responsavel": "Central de Compras / UNIL — SESAP/RN"
+            }
+        ]
     },
     {
         "codigo": "COM-005",
-        "nome": "Inexigibilidade de Licitação com Contrato",
+        "nome": "Planejamento e Gestão do Plano de Contratações Anual (PCA)",
         "frente": "Compras",
-        "frentes_relacionadas": ["Compras", "Sistemas"],
-        "unidade": "Central de Compras — SESAP",
-        "nivel": "Tático",
-        "descricao": "Contratação direta motivada pela inviabilidade de competição (exclusividade de fornecedor ou serviços técnicos especializados), com celebração de instrumento contratual.",
-        "escopo": "Desde o recebimento do processo com carta de exclusividade e justificativa de preço até a formalização e publicação contratual.",
-        "objetivo": "Assegurar a formalização de contratos em hipóteses de inviabilidade de competição comprovada com atestado de exclusividade e justificativa de preços.",
+        "frentes_relacionadas": ["Compras"],
+        "unidade": "Central de Compras / COADI — SESAP/RN",
+        "nivel": "Estratégico",
+        "descricao": "Macroprocesso de Planejamento das Contratações Públicas que reúne as fases de planejamento, monitoramento e consolidação das demandas de contratação da SESAP/RN, culminando na publicação oficial do PCA.",
+        "escopo": "Abrange desde o início do planejamento anual e consolidação das necessidades das unidades demandantes até a publicação oficial do Plano de Contratações Anual.",
+        "objetivo": "Integrar e governar o ciclo completo do Plano de Contratações Anual da Secretaria, elevando a previsibilidade orçamentária e reduzindo compras emergenciais.",
         "has_as_is": True,
         "has_to_be": False,
         "has_pop": True,
         "status": "Validado",
-        "sistema": "SEI / SIPAC / Contratos.gov.br",
+        "sistema": "PNCP / SEI / Dashboard PCA",
         "versao": "1.0",
-        "ultima_atualizacao": "2024-05",
-        "link_fluxograma_as_is": "https://pipolo-lab.github.io/Processos-Licitatorios/",
+        "ultima_atualizacao": "2026-08",
+        "link_fluxograma_as_is": "reports/Base de Conhecimento - Planejamento e Gestao do PCA.pdf#page=4",
         "link_fluxograma_to_be": None,
-        "link_base_conhecimento": "reports/Relatório Parcial Projeto DIMP SESAP.pdf#page=45",
-        "base_normativa": "Lei Federal nº 14.133/2021, art. 74."
+        "link_base_conhecimento": "reports/Base de Conhecimento - Planejamento e Gestao do PCA.pdf",
+        "base_normativa": "Lei Federal nº 14.133/2021 (Nova Lei de Licitações e Contratos Administrativos).",
+        "historico_versoes": [
+            {
+                "versao": "1.0",
+                "data": "08/2026",
+                "alteracao": "Publicação da Base de Conhecimento do Macroprocesso de Planejamento e Gestão do PCA com fluxograma BPMN, indicadores e mapeamento de riscos.",
+                "motivacao": "Estruturação formal do Macroprocesso do PCA",
+                "responsavel": "Central de Compras / COADI — SESAP/RN"
+            }
+        ]
     },
     {
         "codigo": "COM-006",
-        "nome": "Inexigibilidade de Licitação sem Contrato",
+        "nome": "Fase de Planejamento do Plano de Contratações Anual (PCA)",
         "frente": "Compras",
         "frentes_relacionadas": ["Compras"],
-        "unidade": "Central de Compras — SESAP",
+        "unidade": "Equipe de Planejamento / Central de Compras — SESAP/RN",
         "nivel": "Tático",
-        "descricao": "Inexigibilidade de licitação para serviços ou compras singulares de pronta execução onde a nota de empenho substitui o instrumento contratual.",
-        "escopo": "Início na demanda com atestado de exclusividade e término na emissão da nota de empenho.",
-        "objetivo": "Formalização direta e simplificada de obrigações de valor reduzido com fornecedor exclusivo.",
+        "descricao": "Processo detalhado de levantamento, cadastro de DFDs no PNCP, consolidação e análise de demandas das unidades, cálculo de valores médios, verificação de compatibilidade orçamentária, aprovação pelo Gabinete/SEAD e publicação do PCA.",
+        "escopo": "Inicia no cadastro da agenda no PNCP e comunicação às áreas técnicas e encerra na publicação da versão aprovada e revisada do PCA no portal.",
+        "objetivo": "Padronizar as 23 atividades da fase de planejamento do PCA, assegurando priorização criteriosa e compatibilidade orçamentária das contratações.",
         "has_as_is": True,
         "has_to_be": False,
         "has_pop": True,
         "status": "Validado",
-        "sistema": "SEI / SIPAC",
+        "sistema": "PNCP / SEI / Planilhas Consolidadas",
         "versao": "1.0",
-        "ultima_atualizacao": "2024-05",
-        "link_fluxograma_as_is": "https://pipolo-lab.github.io/Processos-Licitatorios/",
+        "ultima_atualizacao": "2026-08",
+        "link_fluxograma_as_is": "reports/Base de Conhecimento - Fase de Planejamento do PCA.pdf#page=4",
         "link_fluxograma_to_be": None,
-        "link_base_conhecimento": "reports/Relatório Parcial Projeto DIMP SESAP.pdf#page=46",
-        "base_normativa": "Lei Federal nº 14.133/2021, arts. 74 e 95."
+        "link_base_conhecimento": "reports/Base de Conhecimento - Fase de Planejamento do PCA.pdf",
+        "base_normativa": "Lei Federal nº 14.133/2021.",
+        "historico_versoes": [
+            {
+                "versao": "1.0",
+                "data": "08/2026",
+                "alteracao": "Publicação da Base de Conhecimento da Fase de Planejamento do PCA com fluxograma BPMN completo, 23 etapas descritas, indicadores e riscos.",
+                "motivacao": "Formalização do subprocesso de planejamento do PCA",
+                "responsavel": "Equipe de Planejamento — SESAP/RN"
+            }
+        ]
     },
     {
         "codigo": "COM-007",
-        "nome": "Central de Compras — Obtenção e Consolidação de Demandas",
+        "nome": "Monitoramento do Plano de Contratações Anual (PCA)",
         "frente": "Compras",
-        "frentes_relacionadas": ["Compras", "Sistemas"],
-        "unidade": "Central de Compras — SESAP",
-        "nivel": "Estratégico",
-        "descricao": "Processo de levantamento, padronização e consolidação das demandas originadas das subcoordenadorias e unidades da SESAP (SPI, SAS, SCS, SUAUP) para subsidiar o calendário unificado de compras.",
-        "escopo": "Coleta de necessidades das áreas fins (SPI, SAS, SCS, SUAUP) até a aprovação do Plano de Compras Unificado da SESAP.",
-        "objetivo": "Eliminar o fracionamento indevido de despesas e viabilizar compras centralizadas em grande escala para a rede estadual de saúde.",
-        "has_as_is": True,
-        "has_to_be": True,
-        "has_pop": False,
-        "status": "Em documentação",
-        "sistema": "SEI / Planilhas Institucionais / Power BI",
-        "versao": "0.9",
-        "ultima_atualizacao": "2024-10",
-        "link_fluxograma_as_is": "https://pipolo-lab.github.io/Processos-Licitatorios/",
-        "link_fluxograma_to_be": "https://pipolo-lab.github.io/Processos-Licitatorios/",
-        "link_base_conhecimento": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf#page=87",
-        "base_normativa": "Instrução Normativa SESAP nº 01/2023; Lei nº 14.133/2021, art. 12."
-    },
-    {
-        "codigo": "COM-008",
-        "nome": "Planejamento das Contratações e Acompanhamento do PCA",
-        "frente": "Compras",
-        "frentes_relacionadas": ["Compras", "Sistemas"],
-        "unidade": "Central de Compras / Assessoria de Planejamento — SESAP",
-        "nivel": "Estratégico",
-        "descricao": "Elaboração, consolidação, monitoramento e atualização do Plano de Contratações Anual (PCA) da Secretaria de Saúde.",
-        "escopo": "Do levantamento inicial dos DFDs até o monitoramento contínuo da execução do PCA no Portal Nacional de Contratações Públicas.",
-        "objetivo": "Assegurar o alinhamento das contratações públicas com o orçamento estadual e os planos estratégicos da saúde.",
+        "frentes_relacionadas": ["Compras"],
+        "unidade": "Equipe de Planejamento / Central de Compras — SESAP/RN",
+        "nivel": "Tático",
+        "descricao": "Acompanhamento contínuo da execução do PCA por meio da extração de dados do PNCP, segregação de itens por área técnica, elaboração do calendário de compras, preenchimento de status e atualização do dashboard de monitoramento.",
+        "escopo": "Da extração anual dos dados no PNCP até o encerramento do período de vigência do PCA, com atualização contínua pelas áreas técnicas e painel gerencial.",
+        "objetivo": "Assegurar visibilidade sobre o andamento das contratações previstas no calendário de compras e identificar tempestivamente desvios e atrasos.",
         "has_as_is": True,
         "has_to_be": False,
-        "has_pop": False,
-        "status": "Em documentação",
-        "sistema": "SEI / PNCP",
-        "versao": "0.5",
-        "ultima_atualizacao": "2024-09",
-        "link_fluxograma_as_is": "https://pipolo-lab.github.io/Processos-Licitatorios/",
-        "link_fluxograma_to_be": None,
-        "link_base_conhecimento": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf#page=89",
-        "base_normativa": "Lei nº 14.133/2021, art. 12, VII; Decreto Estadual nº 31.112/2021."
-    },
-
-    # AQUISIÇÕES
-    {
-        "codigo": "AQU-001",
-        "nome": "Macroprocesso de Aquisição de Materiais de Consumo",
-        "frente": "Aquisições",
-        "frentes_relacionadas": ["Aquisições", "Compras"],
-        "unidade": "Almoxarifado Central / Coordenadoria de Operações — SESAP",
-        "nivel": "Tático",
-        "descricao": "Mapeamento completo do fluxo de suprimentos hospitalares, medicamentos e insumos de consumo geral, desde a detecção da necessidade até o armazenamento no Almoxarifado Central.",
-        "escopo": "Detecção do ponto de pedido pelo Almoxarifado até a liquidação da despesa e estocagem física controlada.",
-        "objetivo": "Garantir a regularidade do abastecimento da rede hospitalar, minimizando rupturas de estoque de insumos essenciais à assistência.",
-        "has_as_is": True,
-        "has_to_be": True,
         "has_pop": True,
         "status": "Validado",
-        "sistema": "SEI / SIPAC / SISLOG",
-        "versao": "2.0",
-        "ultima_atualizacao": "2024-09",
+        "sistema": "PNCP / Dashboard PCA / Planilhas",
+        "versao": "1.0",
+        "ultima_atualizacao": "2026-08",
+        "link_fluxograma_as_is": "reports/Base de Conhecimento - Monitoramento do PCA.pdf#page=4",
+        "link_fluxograma_to_be": None,
+        "link_base_conhecimento": "reports/Base de Conhecimento - Monitoramento do PCA.pdf",
+        "base_normativa": "Lei Federal nº 14.133/2021.",
+        "historico_versoes": [
+            {
+                "versao": "1.0",
+                "data": "08/2026",
+                "alteracao": "Publicação da Base de Conhecimento de Monitoramento do PCA com fluxograma BPMN, rotina de atualização de dashboard, indicadores e riscos.",
+                "motivacao": "Formalização do subprocesso de monitoramento do PCA",
+                "responsavel": "Equipe de Planejamento — SESAP/RN"
+            }
+        ]
+    },
+
+    # =========================================================================
+    # FRENTE DE AQUISIÇÕES (4 subprocessos do Macroprocesso de Aquisição de Materiais)
+    # =========================================================================
+    {
+        "codigo": "AQU-001",
+        "nome": "Aquisição de Materiais de Consumo",
+        "frente": "Aquisições",
+        "frentes_relacionadas": ["Aquisições"],
+        "unidade": "SAS / Almoxarifado Central / Unidades Beneficiadas — SESAP/RN",
+        "nivel": "Estratégico",
+        "descricao": "Subprocesso do Macroprocesso de Aquisição de Materiais abrangendo levantamento de consumo das unidades, compra via Ata de Registro de Preços, recebimento pelo Almoxarifado Central e distribuição mediante solicitação no SIPAC.",
+        "escopo": "Inicia no levantamento de consumo pela SAS e encerra no recebimento e registro dos materiais pelas unidades beneficiadas no SIPAC.",
+        "objetivo": "Garantir o abastecimento contínuo e rastreável de materiais de consumo e insumos essenciais à rede estadual de saúde.",
+        "has_as_is": True,
+        "has_to_be": False,
+        "has_pop": True,
+        "status": "Validado",
+        "sistema": "SIPAC / SEI",
+        "versao": "1.0",
+        "ultima_atualizacao": "2026-11-19",
         "link_fluxograma_as_is": "https://pipolo-lab.github.io/Fluxograma---Aquisi-es---Materiais-de-Consumo-/",
-        "link_fluxograma_to_be": "https://pipolo-lab.github.io/Fluxograma---Aquisi-es---Materiais-de-Consumo-/",
-        "link_base_conhecimento": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf#page=37",
-        "base_normativa": "Lei nº 14.133/2021; Portaria SESAP de Normas de Almoxarifado; RDC ANVISA."
+        "link_fluxograma_to_be": None,
+        "link_base_conhecimento": "reports/Base de Conhecimento - Macroprocesso de Aquisicao de Materiais SESAP-RN.pdf",
+        "base_normativa": "Lei Federal nº 14.133/2021; Decreto Estadual RN nº 32.449/2023; Lei nº 4.320/1964; Portaria STN nº 448/2002.",
+        "historico_versoes": [
+            {
+                "versao": "1.0",
+                "data": "19/11/2026",
+                "alteracao": "Publicação oficial da Base de Conhecimento do Macroprocesso de Aquisição de Materiais (Materiais de Consumo) com fluxograma BPMN, indicadores e riscos.",
+                "motivacao": "Formalização institucional da Base de Conhecimento",
+                "responsavel": "SAS / Almoxarifado Central — SESAP/RN"
+            }
+        ]
     },
     {
         "codigo": "AQU-002",
-        "nome": "Distribuição de Materiais para a Rede Estadual de Saúde",
+        "nome": "Aquisição de Gêneros Alimentícios",
         "frente": "Aquisições",
         "frentes_relacionadas": ["Aquisições"],
-        "unidade": "Almoxarifado Central — SESAP",
-        "nivel": "Operacional",
-        "descricao": "Atendimento às requisições periódicas e extraordinárias dos hospitais estaduais, separação física (picking), conferência, expedição e transporte rodoviário.",
-        "escopo": "Da aprovação da cota hospitalar até o comprovante de entrega assinado na unidade recebedora.",
-        "objetivo": "Assegurar entrega pontual e rastreável dos materiais requisitados pelas unidades regionais de saúde.",
+        "unidade": "SUAUP / UCI / ET GAB / UNIFIN / Unidades Beneficiadas — SESAP/RN",
+        "nivel": "Tático",
+        "descricao": "Subprocesso do Macroprocesso de Aquisição de Materiais destinado à licitação, registro de preços, aquisição pontual ou gradual, recebimento de mercadorias e notas fiscais nas unidades, análise de conformidade (UCI) e liquidação financeira.",
+        "escopo": "Da realização do pregão e Ata de Registro de Preços até a emissão do relatório de conformidade pela UCI, despacho decisório e pagamento pela UNIFIN.",
+        "objetivo": "Assegurar o fornecimento regular e em conformidade sanitária e fiscal de gêneros alimentícios às unidades hospitalares estaduais.",
         "has_as_is": True,
         "has_to_be": False,
         "has_pop": True,
         "status": "Validado",
-        "sistema": "SISLOG / SEI",
-        "versao": "1.1",
-        "ultima_atualizacao": "2024-08",
-        "link_fluxograma_as_is": "https://pipolo-lab.github.io/Fluxograma---Aquisi-es---Materiais-de-Consumo-/",
+        "sistema": "SEI / SIPAC",
+        "versao": "1.0",
+        "ultima_atualizacao": "2026-11-19",
+        "link_fluxograma_as_is": "https://sesapbpm.github.io/G-nerosAliment-cios/#list/",
         "link_fluxograma_to_be": None,
-        "link_base_conhecimento": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf#page=42",
-        "base_normativa": "Portaria Estadual de Abastecimento Farmacêutico."
+        "link_base_conhecimento": "reports/Base de Conhecimento - Macroprocesso de Aquisicao de Materiais SESAP-RN.pdf",
+        "base_normativa": "Lei Federal nº 14.133/2021; Decreto Estadual RN nº 32.449/2023; Portaria STN nº 448/2002; Portaria Interministerial STN/SOF nº 163/2001.",
+        "historico_versoes": [
+            {
+                "versao": "1.0",
+                "data": "19/11/2026",
+                "alteracao": "Publicação oficial da Base de Conhecimento do Macroprocesso de Aquisição de Materiais (Gêneros Alimentícios) com fluxograma BPMN e fluxo de atividades.",
+                "motivacao": "Formalização institucional da Base de Conhecimento",
+                "responsavel": "SUAUP / CAS — SESAP/RN"
+            }
+        ]
     },
     {
         "codigo": "AQU-003",
-        "nome": "Macroprocesso de Aquisição e Distribuição de Gêneros Alimentícios",
+        "nome": "Aquisição de Bens Permanentes",
         "frente": "Aquisições",
-        "frentes_relacionadas": ["Aquisições", "Compras"],
-        "unidade": "Setor de Nutrição / Central de Compras — SESAP",
+        "frentes_relacionadas": ["Aquisições"],
+        "unidade": "CAES / GAES / Almoxarifado / Patrimônio — SESAP/RN",
         "nivel": "Tático",
-        "descricao": "Planejamento dietético, elaboração de cardápios institucionais, cálculo per capita de gêneros alimentícios perecíveis e não perecíveis para pacientes e acompanhantes da rede hospitalar.",
-        "escopo": "Do levantamento nutricional por hospital até a entrega nas copas hospitalares e liquidação de fornecimento.",
-        "objetivo": "Garantir a segurança alimentar e nutricional de pacientes internados com entregas escalonadas de alimentos frescos e estocáveis.",
+        "descricao": "Subprocesso do Macroprocesso de Aquisição de Materiais voltado ao planejamento de equipamentos pela CAES, compra pela GAES, recebimento diferenciado (pequeno e grande porte), cadastro patrimonial no SIPAC, distribuição e acompanhamento contratual.",
+        "escopo": "Desde o planejamento dos bens permanentes a adquirir até o registro patrimonial no SIPAC e atesto de recebimento pela unidade beneficiada.",
+        "objetivo": "Garantir rastreabilidade patrimonial completa, conformidade no recebimento e controle eficaz de equipamentos permanentes na rede de saúde.",
         "has_as_is": True,
         "has_to_be": False,
         "has_pop": True,
         "status": "Validado",
-        "sistema": "SEI / Planilhas de Nutrição",
+        "sistema": "SIPAC / SEI",
         "versao": "1.0",
-        "ultima_atualizacao": "2024-05",
-        "link_fluxograma_as_is": "https://sesapbpm.github.io/G-nerosAliment-cios/#list/",
+        "ultima_atualizacao": "2026-11-19",
+        "link_fluxograma_as_is": "https://pipolo-lab.github.io/Fluxograma---Aquisi-es---Materiais-de-Consumo-/",
         "link_fluxograma_to_be": None,
-        "link_base_conhecimento": "reports/Relatório Parcial Projeto DIMP SESAP.pdf#page=28",
-        "base_normativa": "Resoluções CFN; Normas ANVISA para Serviços de Alimentação."
+        "link_base_conhecimento": "reports/Base de Conhecimento - Macroprocesso de Aquisicao de Materiais SESAP-RN.pdf",
+        "base_normativa": "Lei Federal nº 14.133/2021; Decreto Estadual RN nº 32.449/2023; Lei nº 4.320/1964; Portaria STN nº 448/2002.",
+        "historico_versoes": [
+            {
+                "versao": "1.0",
+                "data": "19/11/2026",
+                "alteracao": "Publicação oficial da Base de Conhecimento do Macroprocesso de Aquisição de Materiais (Bens Permanentes) com fluxograma BPMN e rastreabilidade patrimonial.",
+                "motivacao": "Formalização institucional da Base de Conhecimento",
+                "responsavel": "CAES / GAES / Patrimônio — SESAP/RN"
+            }
+        ]
     },
     {
         "codigo": "AQU-004",
-        "nome": "Macroprocesso de Aquisição de OPME (Órteses, Próteses e Materiais Especiais)",
+        "nome": "Aquisição de OPME (Órteses, Próteses e Materiais Especiais)",
         "frente": "Aquisições",
-        "frentes_relacionadas": ["Aquisições", "Compras"],
-        "unidade": "Núcleo de OPME / Central de Regulação — SESAP",
+        "frentes_relacionadas": ["Aquisições"],
+        "unidade": "Unidades Beneficiadas / Compras / Auditoria / Financeiro / Fiscais — SESAP/RN",
         "nivel": "Estratégico",
-        "descricao": "Processo de alta complexidade clínica e orçamentária envolvendo requisição médica, validação de compatibilidade técnica, cotação por lote, aquisição e rastreabilidade individualizada de OPME.",
-        "escopo": "Do laudo cirúrgico de solicitação até a comprovação de implantação no paciente e devolução de sobras consignadas.",
-        "objetivo": "Suprir cirurgias eletivas e de urgência com materiais implantáveis de alta qualidade, garantindo rastreabilidade do lote até o prontuário do paciente.",
+        "descricao": "Subprocesso do Macroprocesso de Aquisição de Materiais cobrindo análise de capacidade e demanda de OPME, contratação via credenciamento, recebimento e faturamento do material utilizado em centro cirúrgico, auditoria por amostragem, pagamento e fiscalização.",
+        "escopo": "Do planejamento da demanda cirúrgica eletiva e de urgência até a auditoria do faturamento, liquidação financeira e fiscalização contratual.",
+        "objetivo": "Garantir a disponibilidade tempestiva, auditoria documental rigorosa e conformidade financeira no fornecimento de OPME.",
         "has_as_is": True,
         "has_to_be": False,
         "has_pop": True,
         "status": "Validado",
-        "sistema": "SEI / Sistema de Regulação / Sistema OPME",
+        "sistema": "SEI / SIPAC / Prontuário",
         "versao": "1.0",
-        "ultima_atualizacao": "2024-06",
+        "ultima_atualizacao": "2026-11-19",
         "link_fluxograma_as_is": "https://sesapbpm.github.io/OPME/",
         "link_fluxograma_to_be": None,
-        "link_base_conhecimento": "reports/Relatório Parcial Projeto DIMP SESAP.pdf#page=32",
-        "base_normativa": "RDC ANVISA nº 67/2007; Diretrizes do Ministério da Saúde para OPME."
-    },
-    {
-        "codigo": "AQU-005",
-        "nome": "Aquisição de Equipamentos Hospitalares Permanentes",
-        "frente": "Aquisições",
-        "frentes_relacionadas": ["Aquisições", "Manutenção"],
-        "unidade": "Engenharia Clínica / Central de Compras — SESAP",
-        "nivel": "Estratégico",
-        "descricao": "Procedimento de aquisição de bens permanentes de tecnologia biomédica (tomógrafos, respiradores, monitores multiparâmetros, macas e aparelhos de ultrassom).",
-        "escopo": "Do parecer técnico de necessidade até o tombamento patrimonial e ativação clínica.",
-        "objetivo": "Modernizar o parque tecnológico hospitalar com equipamentos de alta confiabilidade e garantia técnica assistida.",
-        "has_as_is": True,
-        "has_to_be": False,
-        "has_pop": False,
-        "status": "Validado",
-        "sistema": "SEI / SIPAC",
-        "versao": "1.0",
-        "ultima_atualizacao": "2024-06",
-        "link_fluxograma_as_is": "https://pipolo-lab.github.io/Fluxograma---Aquisi-es---Materiais-de-Consumo-/",
-        "link_fluxograma_to_be": None,
-        "link_base_conhecimento": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf#page=57",
-        "base_normativa": "Resoluções CFM e CREA; Lei nº 14.133/2021."
-    },
-    {
-        "codigo": "AQU-006",
-        "nome": "Consolidação de Inventário e Monitoramento de Estoques (RPA e BI)",
-        "frente": "Aquisições",
-        "frentes_relacionadas": ["Aquisições", "Sistemas"],
-        "unidade": "Almoxarifado Central / Equipe DIMP — SESAP",
-        "nivel": "Tático",
-        "descricao": "Processo de apuração de saldos, conciliação física vs. contábil e monitoramento em tempo real dos estoques da rede hospitalar através de robôs de software (RPA) e dashboards de BI.",
-        "escopo": "Da extração diária automatizada de dados em cada unidade até a visualização nos painéis gerenciais da SESAP.",
-        "objetivo": "Eliminar o trabalho manual de consolidação de planilhas dispersas, reduzindo o tempo de fechamento do inventário de 40h para 1.5h e fornecendo alertas precoces de desabastecimento.",
-        "has_as_is": True,
-        "has_to_be": True,
-        "has_pop": True,
-        "status": "Implantado",
-        "sistema": "SISLOG / Power BI / Python RPA",
-        "versao": "2.0",
-        "ultima_atualizacao": "2024-10",
-        "link_fluxograma_as_is": "https://pipolo-lab.github.io/Fluxograma---Aquisi-es---Materiais-de-Consumo-/",
-        "link_fluxograma_to_be": "https://pipolo-lab.github.io/Fluxograma---Aquisi-es---Materiais-de-Consumo-/",
-        "link_base_conhecimento": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf#page=52",
-        "base_normativa": "Relatório DIMP Etapa 2 (páginas 52 a 56); Diretrizes de Governança Digital."
+        "link_base_conhecimento": "reports/Base de Conhecimento - Macroprocesso de Aquisicao de Materiais SESAP-RN.pdf",
+        "base_normativa": "Lei Federal nº 14.133/2021; Decreto Estadual RN nº 32.449/2023; Normas sanitárias e orientações do Ministério da Saúde aplicáveis a OPME.",
+        "historico_versoes": [
+            {
+                "versao": "1.0",
+                "data": "19/11/2026",
+                "alteracao": "Publicação oficial da Base de Conhecimento do Macroprocesso de Aquisição de Materiais (OPME) com fluxograma BPMN, indicadores e mapeamento de riscos.",
+                "motivacao": "Formalização institucional da Base de Conhecimento",
+                "responsavel": "CAS / Auditoria / Fiscais — SESAP/RN"
+            }
+        ]
     },
 
-    # MANUTENÇÃO
-    {
-        "codigo": "MAN-001",
-        "nome": "Manutenção Corretiva Programada de Equipamentos Médico-Hospitalares",
-        "frente": "Manutenção",
-        "frentes_relacionadas": ["Manutenção"],
-        "unidade": "Engenharia Clínica / Setor de Manutenção — SESAP",
-        "nivel": "Operacional",
-        "descricao": "Rito de atendimento a chamados de pane e falha de equipamentos médicos com diagnóstico técnico, abertura de ordem de serviço, conserto e validação de funcionamento.",
-        "escopo": "Da abertura da OS pelo setor clínico até o teste de segurança elétrica e devolução ao setor de origem.",
-        "objetivo": "Restabelecer o funcionamento operacional de equipamentos médicos no menor prazo com segurança ao paciente.",
-        "has_as_is": True,
-        "has_to_be": True,
-        "has_pop": True,
-        "status": "Validado",
-        "sistema": "SEI / Ordem de Serviço de Engenharia",
-        "versao": "2.0",
-        "ultima_atualizacao": "2024-09",
-        "link_fluxograma_as_is": "https://pipolo-lab.github.io/Processos-Licitatorios/",
-        "link_fluxograma_to_be": "https://pipolo-lab.github.io/Processos-Licitatorios/",
-        "link_base_conhecimento": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf#page=67",
-        "base_normativa": "NBR ISO 13485; RDC ANVISA nº 509/2021; Relatório Parcial Etapa 2, p. 67-84."
-    },
-    {
-        "codigo": "MAN-002",
-        "nome": "Manutenção Preventiva de Equipamentos Médico-Hospitalares",
-        "frente": "Manutenção",
-        "frentes_relacionadas": ["Manutenção"],
-        "unidade": "Engenharia Clínica / Setor de Manutenção — SESAP",
-        "nivel": "Tático",
-        "descricao": "Execução periódica e sistemática de rotinas preventivas baseadas nos manuais de fábrica para evitar panes imprevistas e prolongar a vida útil dos equipamentos médicos.",
-        "escopo": "Do planejamento semestral de rotinas até o registro da manutenção no prontuário do equipamento.",
-        "objetivo": "Reduzir o índice de falhas catastróficas e garantir disponibilidade ininterrupta do parque biomédico.",
-        "has_as_is": True,
-        "has_to_be": False,
-        "has_pop": True,
-        "status": "Validado",
-        "sistema": "SEI / Cronograma Físico-Financeiro de Manutenção",
-        "versao": "1.0",
-        "ultima_atualizacao": "2024-07",
-        "link_fluxograma_as_is": "https://pipolo-lab.github.io/Processos-Licitatorios/",
-        "link_fluxograma_to_be": None,
-        "link_base_conhecimento": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf#page=75",
-        "base_normativa": "RDC ANVISA nº 509/2021; NBR 15943."
-    },
-    {
-        "codigo": "MAN-003",
-        "nome": "Calibração e Ensaios de Equipamentos Hospitalares",
-        "frente": "Manutenção",
-        "frentes_relacionadas": ["Manutenção"],
-        "unidade": "Engenharia Clínica — SESAP",
-        "nivel": "Tático",
-        "descricao": "Procedimento metrológico de confrontação entre os valores indicados por um instrumento médico e os padrões rastreáveis da Rede Brasileira de Calibração (RBC/INMETRO).",
-        "escopo": "Do plano anual metrológico até a emissão e homologação do Certificado de Calibração.",
-        "objetivo": "Garantir a exatidão diagnóstica e terapêutica de instrumentos críticos (bisturis elétricos, desfibriladores, ventiladores mecânicos, incubadoras).",
-        "has_as_is": True,
-        "has_to_be": False,
-        "has_pop": True,
-        "status": "Validado",
-        "sistema": "SEI / Relatórios Metrológicos",
-        "versao": "1.0",
-        "ultima_atualizacao": "2024-06",
-        "link_fluxograma_as_is": "https://pipolo-lab.github.io/Processos-Licitatorios/",
-        "link_fluxograma_to_be": None,
-        "link_base_conhecimento": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf#page=80",
-        "base_normativa": "Portarias INMETRO; RDC ANVISA nº 509/2021."
-    },
-    {
-        "codigo": "MAN-004",
-        "nome": "Gestão e Fiscalização de Contratos de Manutenção Hospitalar",
-        "frente": "Manutenção",
-        "frentes_relacionadas": ["Manutenção", "Custos", "Sistemas"],
-        "unidade": "Engenharia Clínica / Coordenadoria de Gestão de Contratos — SESAP",
-        "nivel": "Estratégico",
-        "descricao": "Padronização de minutas contratuais, anexos técnicos, matrizes de risco e instrumentos de fiscalização mensal das empresas prestadoras de manutenção predial e hospitalar.",
-        "escopo": "Da publicação do contrato até o encerramento da vigência com apuração de atestos e glosas automáticas.",
-        "objetivo": "Assegurar o cumprimento integral dos níveis de serviço (SLA), com aplicação correta de glosas e valorização da qualidade técnica.",
-        "has_as_is": True,
-        "has_to_be": True,
-        "has_pop": True,
-        "status": "Validado",
-        "sistema": "SEI / Contratos.gov.br",
-        "versao": "1.5",
-        "ultima_atualizacao": "2024-10",
-        "link_fluxograma_as_is": "https://pipolo-lab.github.io/Processos-Licitatorios/",
-        "link_fluxograma_to_be": "https://pipolo-lab.github.io/Processos-Licitatorios/",
-        "link_base_conhecimento": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf#page=98",
-        "base_normativa": "Apêndice A do Relatório Parcial Etapa 2 (páginas 98 a 100); Lei nº 14.133/2021."
-    },
-    {
-        "codigo": "MAN-005",
-        "nome": "Planejamento e Programação das Atividades de Manutenção",
-        "frente": "Manutenção",
-        "frentes_relacionadas": ["Manutenção"],
-        "unidade": "Setor de Manutenção e Engenharia Clínica — SESAP",
-        "nivel": "Tático",
-        "descricao": "Processo de priorização de demandas de reforma, intervenção civil, hidráulica, elétrica e biomédica nas unidades hospitalares do RN.",
-        "escopo": "Do plano anual de necessidades prediais até a priorização orçamentária.",
-        "objetivo": "Otimizar a alocação de recursos financeiros e equipes de manutenção predial e de infraestrutura hospitalar.",
-        "has_as_is": True,
-        "has_to_be": False,
-        "has_pop": False,
-        "status": "Em documentação",
-        "sistema": "SEI / Planilhas de Planejamento",
-        "versao": "0.6",
-        "ultima_atualizacao": "2024-08",
-        "link_fluxograma_as_is": "https://pipolo-lab.github.io/Processos-Licitatorios/",
-        "link_fluxograma_to_be": None,
-        "link_base_conhecimento": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf#page=82",
-        "base_normativa": "Normas de Engenharia Hospitalar."
-    },
-
-    # TERCEIRIZADOS
+    # =========================================================================
+    # FRENTE DE CUSTOS (3 documentos oficiais de Base de Conhecimento ApuraSUS)
+    # =========================================================================
     {
         "codigo": "CUS-001",
-        "nome": "Pagamento de Mão de Obra Terceirizada",
-        "frente": "Terceirizados",
-        "frentes_relacionadas": ["Terceirizados", "Custos", "Sistemas"],
-        "unidade": "Coordenadoria de Orçamento e Finanças / Gestão de Contratos — SESAP",
-        "nivel": "Tático",
-        "descricao": "Processo de verificação de regularidade fiscal, conferência de encargos trabalhistas, conferência de folha de pagamento, cálculo de retenções e emissão de ordem de pagamento para serviços terceirizados continuados com dedicação exclusiva.",
-        "escopo": "Da entrega da fatura com guias previdenciárias e fiscais até a liquidação orçamentária e efetivação do pagamento bancário.",
-        "objetivo": "Assegurar a correta quitação dos serviços terceirizados prestados, resguardando o Estado contra passivos trabalhistas subsidiários.",
+        "nome": "Adesão e Parametrização Inicial da Unidade ao PNGC/ApuraSUS",
+        "frente": "Custos",
+        "frentes_relacionadas": ["Custos"],
+        "unidade": "Direção e Gerência de Custos da Unidade / NES-DPLAN — SESAP/RN",
+        "nivel": "Estratégico",
+        "descricao": "Adesão da unidade de saúde ao Programa Nacional de Gestão de Custos (PNGC), liberação de acesso ao ApuraSUS via SCPA e configuração da estrutura de custos (centros de custo, itens de custo, itens de produção e critérios de rateio).",
+        "escopo": "Ocorre na adesão inicial da unidade (assinatura do Termo de Compromisso e indicação de comissão local) até a primeira apuração, ou quando sua estrutura muda.",
+        "objetivo": "Estruturar e padronizar o cadastramento inicial das unidades hospitalares no ApuraSUS em conformidade com os Manuais SESAP-RN 2024.",
         "has_as_is": True,
-        "has_to_be": True,
+        "has_to_be": False,
         "has_pop": True,
         "status": "Validado",
-        "sistema": "SEI / SIPAC / Siafi-RN",
-        "versao": "2.0",
-        "ultima_atualizacao": "2024-09",
-        "link_fluxograma_as_is": "https://pipolo-lab.github.io/Fluxograma-de-Tercerizados/#list/",
-        "link_fluxograma_to_be": "https://pipolo-lab.github.io/Fluxograma-de-Tercerizados/#list/",
-        "link_base_conhecimento": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf#page=14",
-        "base_normativa": "Lei Federal nº 14.133/2021; Instrução Normativa SEGES nº 05/2017 adaptada; Relatório DIMP Etapa 2, p. 14-36."
+        "sistema": "ApuraSUS / SCPA / DATASUS",
+        "versao": "1.0",
+        "ultima_atualizacao": "2026-11-13",
+        "link_fluxograma_as_is": "reports/Base de Conhecimento - Adesao e Parametrizacao Inicial PNGC ApuraSUS.pdf#page=3",
+        "link_fluxograma_to_be": None,
+        "link_base_conhecimento": "reports/Base de Conhecimento - Adesao e Parametrizacao Inicial PNGC ApuraSUS.pdf",
+        "base_normativa": "Portaria GM/MS nº 55/2018 (institui o PNGC e o ApuraSUS); Portaria-SEI SESAP-RN nº 2.629/2023; Manuais SESAP-RN 2024.",
+        "historico_versoes": [
+            {
+                "versao": "1.0",
+                "data": "13/11/2026",
+                "alteracao": "Publicação oficial da Base de Conhecimento de Adesão e Parametrização Inicial ao PNGC/ApuraSUS com fluxograma BPMN, indicadores e riscos.",
+                "motivacao": "Formalização institucional da Base de Conhecimento",
+                "responsavel": "NES / DPLAN — SESAP/RN"
+            }
+        ]
     },
     {
         "codigo": "CUS-002",
-        "nome": "Conferência e Análise de Folhas de Ponto de Terceirizados (VSM AS IS / TO BE)",
-        "frente": "Terceirizados",
-        "frentes_relacionadas": ["Terceirizados", "Custos"],
-        "unidade": "Coordenadoria de Orçamento e Finanças (CORSA) — SESAP",
+        "nome": "Apuração Mensal de Custos Hospitalares no ApuraSUS",
+        "frente": "Custos",
+        "frentes_relacionadas": ["Custos"],
+        "unidade": "Gerência/Núcleo de Custos da Unidade Hospitalar / NES-DPLAN — SESAP/RN",
         "nivel": "Operacional",
-        "descricao": "Mapeamento do Fluxo de Valor (Value Stream Mapping — VSM) detalhando todas as etapas manuais de triagem, conferência de assinaturas, verificação de atestados e identificação de faltas para cálculo de glosa.",
-        "escopo": "Da chegada das folhas de frequência física das unidades até a consolidação da planilha final de glosa.",
-        "objetivo": "Eliminar desperdícios de tempo e reduzir o lead time de conferência de 38 para 15 dias úteis com ganho de produtividade de 60%.",
+        "descricao": "Apuração mensal dos custos da unidade de saúde pelo método de custeio por absorção (alocação recíproca), envolvendo coleta de dados, preenchimento da planilha de importação, geração de CSVs (DSP/PRD), validação, rateio e emissão dos relatórios gerenciais.",
+        "escopo": "Da validação mensal dos centros de custo e coleta nos setores fornecedores até o fechamento da competência e envio à Diretoria/NES até o dia 20 do mês subsequente.",
+        "objetivo": "Garantir regularidade, confiabilidade e padronização na apuração mensal dos custos reais hospitalares e ambulatoriais da rede SESAP/RN.",
         "has_as_is": True,
-        "has_to_be": True,
+        "has_to_be": False,
         "has_pop": True,
-        "status": "Implantado",
-        "sistema": "SEI / VSM / Planilhas de Glosa",
-        "versao": "2.0",
-        "ultima_atualizacao": "2024-09",
-        "link_fluxograma_as_is": "https://pipolo-lab.github.io/Fluxograma-de-Tercerizados/#list/",
-        "link_fluxograma_to_be": "https://pipolo-lab.github.io/Fluxograma-de-Tercerizados/#list/",
-        "link_base_conhecimento": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf#page=20",
-        "base_normativa": "Relatório DIMP Etapa 2 (páginas 14 a 36); Notação VSM Lean."
+        "status": "Validado",
+        "sistema": "ApuraSUS / SCPA / Planilha NES",
+        "versao": "1.0",
+        "ultima_atualizacao": "2026-11-13",
+        "link_fluxograma_as_is": "reports/Base de Conhecimento - Apuracao Mensal de Custos Hospitalares ApuraSUS.pdf#page=4",
+        "link_fluxograma_to_be": None,
+        "link_base_conhecimento": "reports/Base de Conhecimento - Apuracao Mensal de Custos Hospitalares ApuraSUS.pdf",
+        "base_normativa": "Lei Complementar nº 101/2000 (art. 50, § 3º); Portaria GM/MS nº 55/2018; NBC TSP 34 (CFC, 2021); Portaria-SEI SESAP-RN nº 2.629/2023; Manuais SESAP-RN 2024.",
+        "historico_versoes": [
+            {
+                "versao": "1.0",
+                "data": "13/11/2026",
+                "alteracao": "Publicação oficial da Base de Conhecimento de Apuração Mensal de Custos Hospitalares no ApuraSUS com 10 atividades, fluxograma BPMN, indicadores e riscos.",
+                "motivacao": "Formalização institucional da Base de Conhecimento",
+                "responsavel": "Gerência de Custos / NES-DPLAN — SESAP/RN"
+            }
+        ]
     },
     {
         "codigo": "CUS-003",
-        "nome": "Gestão Financeira, Pagamento de Contratos da CORSA e Descentralização Orçamentária",
+        "nome": "Ingestão e Visualização dos Dados no Painel de Custos Hospitalares",
         "frente": "Custos",
-        "frentes_relacionadas": ["Custos"],
-        "unidade": "Coordenadoria de Orçamento e Finanças (CORSA) — SESAP",
-        "nivel": "Estratégico",
-        "descricao": "Processo de gestão dos limites orçamentários, descentralização de créditos para as unidades gestoras executoras da rede e ordenação cronológica de pagamentos de fornecedores.",
-        "escopo": "Do recebimento da cota orçamentária mensal até a emissão das notas de empenho e descentralização.",
-        "objetivo": "Garantir a conformidade fiscal da SESAP perante a LRF e assegurar transparência na ordem cronológica de exigibilidade.",
+        "frentes_relacionadas": ["Custos", "Sistemas"],
+        "unidade": "Gerência de Custos / Diretoria da Unidade / NES — SESAP/RN",
+        "nivel": "Tático",
+        "descricao": "Rotina proposta pela Frente de Gestão de Custos para exportação dos relatórios CSV do ApuraSUS, envio ao Painel de Custos (gateway Make, API Python/Render e banco Supabase), validação automática, cálculo de semáforos/selo de qualidade e análise gerencial.",
+        "escopo": "Inicia após o fechamento da competência no ApuraSUS e abrange a validação automatizada, conciliação mensal, fechamento no painel e acompanhamento comparativo entre unidades.",
+        "objetivo": "Transformar os relatórios do ApuraSUS em indicadores visuais confiáveis, auditáveis e tempestivos para deliberação das diretorias e da SESAP/RN.",
         "has_as_is": True,
-        "has_to_be": False,
-        "has_pop": False,
+        "has_to_be": True,
+        "has_pop": True,
         "status": "Validado",
-        "sistema": "SEI / Siafi-RN / SIPAC",
+        "sistema": "ApuraSUS / Painel de Custos (API Python / Supabase)",
         "versao": "1.0",
-        "ultima_atualizacao": "2024-06",
-        "link_fluxograma_as_is": "https://pipolo-lab.github.io/Fluxograma-de-Tercerizados/#list/",
-        "link_fluxograma_to_be": None,
-        "link_base_conhecimento": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf#page=85",
-        "base_normativa": "Lei Federal nº 4.320/1964; LRF nº 101/2000; Lei nº 14.133/2021, art. 141."
-    },
-    {
-        "codigo": "CUS-004",
-        "nome": "Levantamento, Apuração de Custos Hospitalares e Redução de Desperdícios",
-        "frente": "Custos",
-        "frentes_relacionadas": ["Custos"],
-        "unidade": "Setor de Custos em Saúde / CORSA — SESAP",
-        "nivel": "Estratégico",
-        "descricao": "Metodologia de apuração de custos diretos e indiretos por leito/dia, cirurgia e procedimento nas unidades polo do estado.",
-        "escopo": "Coleta de gastos de pessoal, insumos, energia e manutenção até o cálculo do custo por paciente atendido.",
-        "objetivo": "Identificar oportunidades de otimização de gastos, subsidiar o planejamento orçamentário e combater desperdícios na atenção hospitalar.",
-        "has_as_is": True,
-        "has_to_be": False,
-        "has_pop": False,
-        "status": "Em documentação",
-        "sistema": "Planilhas de Custeio / Sistema Nacional de Custos (ApuraSUS)",
-        "versao": "0.5",
-        "ultima_atualizacao": "2024-07",
-        "link_fluxograma_as_is": "https://pipolo-lab.github.io/Fluxograma-de-Tercerizados/#list/",
-        "link_fluxograma_to_be": None,
-        "link_base_conhecimento": "reports/Relatório Parcial Projeto DIMP SESAP.pdf#page=51",
-        "base_normativa": "Manual de Custos do SUS (Ministério da Saúde)."
+        "ultima_atualizacao": "2026-11-13",
+        "link_fluxograma_as_is": "reports/Base de Conhecimento - Ingestao e Visualizacao Painel de Custos Hospitalares.pdf#page=5",
+        "link_fluxograma_to_be": "reports/Base de Conhecimento - Ingestao e Visualizacao Painel de Custos Hospitalares.pdf#page=5",
+        "link_base_conhecimento": "reports/Base de Conhecimento - Ingestao e Visualizacao Painel de Custos Hospitalares.pdf",
+        "base_normativa": "LC nº 101/2000 (art. 50, § 3º); Portaria GM/MS nº 55/2018; NBC TSP 34; Portaria-SEI SESAP-RN nº 2.629/2023; LAI nº 12.527/2011; LGPD nº 13.709/2018.",
+        "historico_versoes": [
+            {
+                "versao": "1.0",
+                "data": "13/11/2026",
+                "alteracao": "Publicação oficial da Base de Conhecimento de Ingestão e Visualização no Painel de Custos Hospitalares com fluxograma BPMN, controles de conciliação e riscos.",
+                "motivacao": "Formalização institucional de processo proposto com solução tecnológica",
+                "responsavel": "Gerência de Custos / NES — SESAP/RN"
+            }
+        ]
     },
 
-    # SISTEMAS
+    # =========================================================================
+    # FRENTE DE SISTEMAS (1 Macroprocesso oficial anexado)
+    # =========================================================================
     {
         "codigo": "SIS-001",
-        "nome": "Pagamento com Contratos Formalizados (Gestão Digital de Contratos)",
-        "frente": "Sistemas",
-        "frentes_relacionadas": ["Sistemas", "Custos"],
-        "unidade": "Coordenadoria de Tecnologia da Informação / Unidade de Gestão de Contratos — SESAP",
-        "nivel": "Tático",
-        "descricao": "Mapeamento sistemático do ciclo digital de pagamento de contratos formalizados, abordando a tramitação eletrônica no SEI, integração com o Contratos.gov.br e rotinas de ateste digital.",
-        "escopo": "Do protocolo digital da nota fiscal no SEI até o registro no módulo de pagamentos do Contratos.gov.br.",
-        "objetivo": "Eliminar extravios de faturas, padronizar o checklist de liquidação eletrônica e dar rastreabilidade completa aos pagamentos contratuais da SESAP.",
-        "has_as_is": True,
-        "has_to_be": True,
-        "has_pop": True,
-        "status": "Validado",
-        "sistema": "SEI / Contratos.gov.br / SIPAC",
-        "versao": "1.5",
-        "ultima_atualizacao": "2024-10",
-        "link_fluxograma_as_is": "https://pipolo-lab.github.io/Processos-Licitatorios/",
-        "link_fluxograma_to_be": "https://pipolo-lab.github.io/Processos-Licitatorios/",
-        "link_base_conhecimento": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf#page=60",
-        "base_normativa": "Relatório Parcial DIMP Etapa 2 (página 60); Lei nº 14.133/2021; Decreto Estadual de Governança Digital."
-    },
-    {
-        "codigo": "SIS-002",
-        "nome": "Obtenção de Acesso e Perfil no Sistema Contratos.gov.br",
+        "nome": "Macroprocesso da Frente de Sistemas e Contratos",
         "frente": "Sistemas",
         "frentes_relacionadas": ["Sistemas"],
-        "unidade": "Coordenadoria de Tecnologia da Informação (CTI) — SESAP",
-        "nivel": "Operacional",
-        "descricao": "Rito procedimental para solicitação, validação hierárquica, cadastramento de usuários e concessão de perfis (Fiscal, Gestor, Consultor) no sistema federal Contratos.gov.br adotado pelo Estado do RN.",
-        "escopo": "Do requerimento no SEI até a liberação do perfil no módulo de segurança do Ministério da Gestão e Inovação (MGI).",
-        "objetivo": "Garantir segurança e agilidade na concessão de credenciais de acesso aos servidores designados para a fiscalização de contratos.",
+        "unidade": "UGTSIC / CGTES / GCON / CGC / UCI / UNIFIN / ET GAB — SESAP/RN",
+        "nivel": "Estratégico",
+        "descricao": "Macroprocesso de apoio em Gestão de Sistemas de Informação, Modelagem de Processos (BPM) e Inteligência de Dados, abrangendo o mapeamento de pagamento com contrato formalizado, implantação do Contratos.gov.br, integração técnica com o SEI-RN, estruturação da DPCON, estudo de produtividade e governança de acesso aos dashboards.",
+        "escopo": "Da modelagem AS-IS/TO-BE dos fluxos contratuais e integração entre plataformas (SEI-RN, Contratos.gov.br e PNCP) até o desenvolvimento de dashboards via APIs e sistema de controle de acesso.",
+        "objetivo": "Integrar sistemas institucionais, eliminar controles paralelos e consolidar a governança digital e analítica dos contratos da SESAP/RN.",
         "has_as_is": True,
         "has_to_be": True,
         "has_pop": True,
         "status": "Validado",
-        "sistema": "SEI / Contratos.gov.br / Gov.br",
+        "sistema": "SEI-RN / Contratos.gov.br / Compras.gov.br / SIPAC / Dashboards",
         "versao": "1.0",
-        "ultima_atualizacao": "2024-09",
-        "link_fluxograma_as_is": "https://pipolo-lab.github.io/Processos-Licitatorios/",
-        "link_fluxograma_to_be": "https://pipolo-lab.github.io/Processos-Licitatorios/",
-        "link_base_conhecimento": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf#page=63",
-        "base_normativa": "Relatório Parcial Etapa 2 (página 63); Instrução Normativa Federal SEGES/MGI."
-    },
-    {
-        "codigo": "SIS-003",
-        "nome": "Plano de Implantação e Integração do Contratos.gov.br e SEI / SIPAC",
-        "frente": "Sistemas",
-        "frentes_relacionadas": ["Sistemas", "Compras", "Custos"],
-        "unidade": "Coordenadoria de Tecnologia da Informação (CTI) — SESAP",
-        "nivel": "Estratégico",
-        "descricao": "Proposta metodológica e cronograma de adesão, migração de dados de contratos vigentes, capacitação de fiscais e integração operacional das plataformas de gestão pública.",
-        "escopo": "Do diagnóstico de contratos legados até a operação plena com relatórios gerenciais automatizados.",
-        "objetivo": "Modernizar a governança contratual do Estado, cumprindo as exigências de transparência da Nova Lei de Licitações (Lei nº 14.133/21).",
-        "has_as_is": True,
-        "has_to_be": True,
-        "has_pop": False,
-        "status": "Em implantação",
-        "sistema": "Contratos.gov.br / SEI / SIPAC",
-        "versao": "1.0",
-        "ultima_atualizacao": "2024-10",
-        "link_fluxograma_as_is": "https://pipolo-lab.github.io/Processos-Licitatorios/",
-        "link_fluxograma_to_be": "https://pipolo-lab.github.io/Processos-Licitatorios/",
-        "link_base_conhecimento": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf#page=61",
-        "base_normativa": "Relatório Parcial DIMP Etapa 2 (páginas 61 e 62); Acordo de Cooperação Técnica."
-    },
-    {
-        "codigo": "SIS-004",
-        "nome": "Estruturação da Unidade de Gestão de Contratos (UGC) e Governança da Informação",
-        "frente": "Sistemas",
-        "frentes_relacionadas": ["Sistemas", "Custos", "Compras"],
-        "unidade": "Gabinete / Coordenadoria de Gestão de Contratos — SESAP",
-        "nivel": "Estratégico",
-        "descricao": "Proposta de reorganização institucional para criação e estruturação de uma unidade especializada em fiscalização e apoio a fiscais, acompanhada do estudo de distribuição de pontos de produtividade para fiscais de contrato.",
-        "escopo": "Do diagnóstico de sobrecarga dos servidores até o desenho da estrutura organizacional da nova unidade.",
-        "objetivo": "Desonerar os fiscais setoriais de sobrecargas administrativas, garantir suporte técnico contínuo e elevar a qualidade da fiscalização contratual na saúde.",
-        "has_as_is": True,
-        "has_to_be": True,
-        "has_pop": False,
-        "status": "Aguardando validação",
-        "sistema": "SEI / Contratos.gov.br / BI",
-        "versao": "1.0",
-        "ultima_atualizacao": "2024-10",
-        "link_fluxograma_as_is": "https://pipolo-lab.github.io/Processos-Licitatorios/",
-        "link_fluxograma_to_be": "https://pipolo-lab.github.io/Processos-Licitatorios/",
-        "link_base_conhecimento": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf#page=65",
-        "base_normativa": "Relatório Parcial DIMP Etapa 2 (páginas 64 a 66); Proposta Técnica DIMP."
-    },
-    {
-        "codigo": "SIS-005",
-        "nome": "Automação Robótica de Processos (RPA) e Inteligência de Dados (BI) na Gestão Pública",
-        "frente": "Sistemas",
-        "frentes_relacionadas": ["Sistemas", "Aquisições", "Custos"],
-        "unidade": "Coordenadoria de Tecnologia da Informação / Laboratório DIMP — SESAP",
-        "nivel": "Tático",
-        "descricao": "Desenvolvimento de robôs de software e soluções analíticas para automatizar extrações manuais de dados, integração de relatórios entre sistemas legados e criação de painéis de inteligência em saúde pública.",
-        "escopo": "Do mapeamento de atividades repetitivas até o deploy dos robôs com monitoramento contínuo de logs.",
-        "objetivo": "Reduzir o trabalho repetitivo operacional dos servidores, mitigar erros de digitação e empoderar os gestores com dados analíticos confiáveis.",
-        "has_as_is": True,
-        "has_to_be": True,
-        "has_pop": True,
-        "status": "Implantado",
-        "sistema": "Python RPA / Power BI / APIs / SEI / SIPAC",
-        "versao": "1.2",
-        "ultima_atualizacao": "2024-10",
-        "link_fluxograma_as_is": "https://pipolo-lab.github.io/Processos-Licitatorios/",
-        "link_fluxograma_to_be": "https://pipolo-lab.github.io/Processos-Licitatorios/",
-        "link_base_conhecimento": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf#page=52",
-        "base_normativa": "Relatório DIMP Etapa 2 (páginas 52 a 56); Marco Legal das Startups e Inovação."
+        "ultima_atualizacao": "2026-11-20",
+        "link_fluxograma_as_is": "reports/Base de Conhecimento - Macroprocesso Frente de Sistemas e Contratos.pdf#page=3",
+        "link_fluxograma_to_be": "reports/Base de Conhecimento - Macroprocesso Frente de Sistemas e Contratos.pdf#page=3",
+        "link_base_conhecimento": "reports/Base de Conhecimento - Macroprocesso Frente de Sistemas e Contratos.pdf",
+        "base_normativa": "Lei Federal nº 14.133/2021; Lei Complementar nº 101/2000.",
+        "historico_versoes": [
+            {
+                "versao": "1.0",
+                "data": "20/11/2026",
+                "alteracao": "Publicação oficial da Base de Conhecimento do Macroprocesso da Frente de Sistemas e Contratos com fluxograma BPMN de pagamento contratual, 8 macroatividades, indicadores e riscos.",
+                "motivacao": "Formalização institucional da Base de Conhecimento",
+                "responsavel": "UGTSIC / GCON / CGC — SESAP/RN"
+            }
+        ]
     },
 
-    # HISTÓRICOS E TRANSVERSAIS
+    # =========================================================================
+    # FRENTE DE TERCEIRIZADOS (Exceção mantida com mapeamento Bizagi preservado)
+    # =========================================================================
     {
-        "codigo": "HIS-001",
-        "nome": "Processos Históricos de Regulação do Acesso aos Serviços de Saúde",
-        "frente": "Históricos e Transversais",
-        "frentes_relacionadas": ["Históricos e Transversais"],
-        "unidade": "Central Estadual de Regulação do Acesso (CER) — SESAP",
-        "nivel": "Estratégico",
-        "descricao": "Mapeamentos desenvolvidos na Etapa 1 do projeto voltados ao fluxo de regulação de leitos de UTI, consultas médicas especializadas e procedimentos cirúrgicos no RN.",
-        "escopo": "Da solicitação pela unidade básica/hospitalar até a confirmação do leito ou consulta regulada.",
-        "objetivo": "Documentar a memória técnica e apoiar a governança da central de regulação na priorização de pacientes por critério de gravidade.",
-        "has_as_is": True,
-        "has_to_be": False,
-        "has_pop": True,
-        "status": "Validado",
-        "sistema": "SISREG / SIGEST / SEI",
-        "versao": "1.0",
-        "ultima_atualizacao": "2023-12",
-        "link_fluxograma_as_is": "https://sesapbpm.github.io/Outros/",
-        "link_fluxograma_to_be": None,
-        "link_base_conhecimento": "reports/Relatório Parcial Projeto DIMP SESAP.pdf#page=55",
-        "base_normativa": "Portarias Ministeriais de Regulação do Acesso em Saúde; Relatório Etapa 1."
-    },
-    {
-        "codigo": "HIS-002",
-        "nome": "Processo de Credenciamento na Central de Regulação e CORSA",
-        "frente": "Históricos e Transversais",
-        "frentes_relacionadas": ["Históricos e Transversais", "Compras"],
-        "unidade": "CORSA / Regulação — SESAP",
-        "nivel": "Tático",
-        "descricao": "Mapeamento preliminar de contratação e credenciamento complementar de leitos privados de UTI em períodos de emergência sanitária.",
-        "escopo": "Do chamamento emergencial à liquidação dos leitos complementares pactuados.",
-        "objetivo": "Regulamentar a contratação de retaguarda hospitalar suplementar em situações de sobrecarga assistencial.",
-        "has_as_is": True,
-        "has_to_be": False,
-        "has_pop": False,
-        "status": "Validado",
-        "sistema": "SEI / SIPAC",
-        "versao": "1.0",
-        "ultima_atualizacao": "2023-11",
-        "link_fluxograma_as_is": "https://sesapbpm.github.io/Outros/",
-        "link_fluxograma_to_be": None,
-        "link_base_conhecimento": "reports/Relatório Parcial Projeto DIMP SESAP.pdf#page=58",
-        "base_normativa": "Legislação de Emergência em Saúde Pública."
-    },
-    {
-        "codigo": "HIS-003",
-        "nome": "Macroprocesso de Coleta e Doação de Sangue do HEMONORTE",
-        "frente": "Históricos e Transversais",
-        "frentes_relacionadas": ["Históricos e Transversais"],
-        "unidade": "Centro de Hemoterapia e Hematologia do RN (HEMONORTE)",
+        "codigo": "TER-001",
+        "nome": "Pagamento e Fiscalização de Mão de Obra Terceirizada",
+        "frente": "Terceirizados",
+        "frentes_relacionadas": ["Terceirizados"],
+        "unidade": "Comissão de Gerenciamento de Contratos (CGC / DPCON) / CORSA — SESAP/RN",
         "nivel": "Operacional",
-        "descricao": "Ciclo completo de sangue: captação de doadores, triagem clínica e hematológica, coleta, fracionamento em hemocomponentes, testes sorológicos e distribuição às agências transfusionais.",
-        "escopo": "Da recepção do voluntário até o envio da bolsa testada para as agências transfusionais dos hospitais.",
-        "objetivo": "Garantir a autossuficiência e a estrita segurança transfusional em toda a hemorrede do Estado do Rio Grande do Norte.",
+        "descricao": "Mapeamento completo do fluxo de fiscalização, conferência de folhas de ponto, verificação de encargos trabalhistas e pagamento de contratos de mão de obra terceirizada nas unidades da SESAP/RN.",
+        "escopo": "Da entrega da nota fiscal, certidões e folhas de ponto pela empresa contratada até o atesto técnico, apuração de glosas e encaminhamento para liquidação financeira.",
+        "objetivo": "Garantir rastreabilidade, padronização e segurança jurídica na conferência documental e no pagamento de serviços terceirizados.",
         "has_as_is": True,
-        "has_to_be": False,
-        "has_pop": True,
-        "status": "Validado",
-        "sistema": "SBSWeb / SEI",
-        "versao": "1.0",
-        "ultima_atualizacao": "2023-12",
-        "link_fluxograma_as_is": "https://sesapbpm.github.io/Outros/",
-        "link_fluxograma_to_be": None,
-        "link_base_conhecimento": "reports/Relatório Parcial Projeto DIMP SESAP.pdf#page=60",
-        "base_normativa": "RDC ANVISA nº 34/2014; Portaria de Consolidação MS nº 05/2017."
+        "has_to_be": True,
+        "has_pop": False,
+        "status": "Em documentação",
+        "sistema": "SEI / SIPAC / Bot Planilhas / Extrator Universal",
+        "versao": "2.0",
+        "ultima_atualizacao": "2026-04",
+        "link_fluxograma_as_is": "https://pipolo-lab.github.io/Fluxograma-de-Tercerizados/#list/",
+        "link_fluxograma_to_be": "https://pipolo-lab.github.io/Fluxograma-de-Tercerizados/#list/",
+        "link_base_conhecimento": None,
+        "base_normativa": "Lei Federal nº 14.133/2021; Portaria-SEI SESAP nº 3514/2022; Súmula TST nº 331.",
+        "historico_versoes": [
+            {
+                "versao": "1.0",
+                "data": "09/2024",
+                "alteracao": "Mapeamento inicial AS IS do fluxo de pagamento e conferência de folhas de ponto de mão de obra terceirizada.",
+                "motivacao": "Estruturação inicial do processo na fase estratégica",
+                "responsavel": "CGC / CORSA — SESAP/RN"
+            },
+            {
+                "versao": "2.0",
+                "data": "04/2026",
+                "alteracao": "Incorporação das soluções de automação (Bot Planilhas e Extrator Universal) e padronização da conferência de folhas de ponto.",
+                "motivacao": "Inclusão de ferramenta de automação e redesenho do processo",
+                "responsavel": "CGC / DPCON — SESAP/RN"
+            }
+        ]
     }
 ]
 
@@ -707,7 +536,7 @@ modelos_documentos = [
         "tipo": "Template Visual",
         "icone": "fa-palette",
         "link": "https://www.canva.com/design/DAHaJs7gD6k/Xh4xGpdHKU0pdWvf2s-EuA/edit",
-        "download": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf#page=1"
+        "download": None
     },
     {
         "id": "MOD-002",
@@ -716,7 +545,7 @@ modelos_documentos = [
         "tipo": "Manual Padrão",
         "icone": "fa-book-open",
         "link": "https://www.canva.com/design/DAHaJs7gD6k/Xh4xGpdHKU0pdWvf2s-EuA/edit",
-        "download": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf#page=67"
+        "download": None
     },
     {
         "id": "MOD-003",
@@ -725,7 +554,7 @@ modelos_documentos = [
         "tipo": "Procedimento Padrão",
         "icone": "fa-list-check",
         "link": "https://www.canva.com/design/DAHaJs7gD6k/Xh4xGpdHKU0pdWvf2s-EuA/edit",
-        "download": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf#page=37"
+        "download": None
     },
     {
         "id": "MOD-004",
@@ -734,7 +563,7 @@ modelos_documentos = [
         "tipo": "Ficha Técnica",
         "icone": "fa-id-card",
         "link": "https://www.canva.com/design/DAHaJs7gD6k/Xh4xGpdHKU0pdWvf2s-EuA/edit",
-        "download": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf#page=48"
+        "download": None
     },
     {
         "id": "MOD-005",
@@ -743,7 +572,7 @@ modelos_documentos = [
         "tipo": "Matriz de Indicadores",
         "icone": "fa-chart-line",
         "link": "https://www.canva.com/design/DAHaJs7gD6k/Xh4xGpdHKU0pdWvf2s-EuA/edit",
-        "download": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf#page=14"
+        "download": None
     },
     {
         "id": "MOD-006",
@@ -752,110 +581,101 @@ modelos_documentos = [
         "tipo": "Matriz de Riscos",
         "icone": "fa-shield-halved",
         "link": "https://www.canva.com/design/DAHaJs7gD6k/Xh4xGpdHKU0pdWvf2s-EuA/edit",
-        "download": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf#page=70"
+        "download": None
     },
     {
         "id": "MOD-007",
-        "titulo": "Modelo de Minuta Contratual Padrão para Manutenção",
-        "descricao": "Minuta jurídica e caderno de encargos padronizado para contratação e fiscalização com regras de SLA e glosas automáticas.",
-        "tipo": "Minuta Jurídica",
-        "icone": "fa-file-contract",
-        "link": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf#page=98",
-        "download": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf#page=98"
+        "titulo": "Documento Único Consolidado de Gestão de Riscos",
+        "descricao": "Consolidação institucional de todos os riscos mapeados, controles existentes e ações de tratamento das frentes do Projeto DIMP.",
+        "tipo": "Documento Consolidado",
+        "icone": "fa-file-shield",
+        "link": "reports/Documento-Consolidado-Gestao-de-Riscos-DIMP-SESAP.html",
+        "download": "reports/Documento-Consolidado-Gestao-de-Riscos-DIMP-SESAP.html"
     }
 ]
 
-# 3. POPS E MANUAIS DESENVOLVIDOS PARA A SESAP/RN (ABA 2 DE GESTÃO POR PROCESSOS)
+# 3. BASES DE CONHECIMENTO OFICIAIS DA SESAP/RN (ABA 2 DE GESTÃO POR PROCESSOS — 9 DOCUMENTOS ANEXOS EM REPORTS/)
 pops_manuais = [
     {
-        "id": "POP-001",
-        "titulo": "POP — Autuação e Instrução de Processo de Dispensa de Licitação",
+        "id": "BC-001",
+        "titulo": "Base de Conhecimento — Macroprocesso de Processos Licitatórios (SESAP/RN)",
         "frente": "Compras",
-        "tipo": "Procedimento Operacional Padrão",
-        "descricao": "Roteiro detalhado para montagem dos autos de dispensa com contrato no SEI, checklist de admissibilidade e instrução para envio à PGE.",
-        "link": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf#page=48",
-        "download": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf"
+        "tipo": "Base de Conhecimento",
+        "descricao": "Documentação completa (v1.0 · 19/11/2026) abrangendo Credenciamento, Pregão Eletrônico, Inexigibilidade e Dispensa de Licitação, com agentes, base legal, indicadores, riscos e fluxogramas.",
+        "link": "reports/Base de Conhecimento - Macroprocesso de Processos Licitatorios SESAP-RN.pdf",
+        "download": "reports/Base de Conhecimento - Macroprocesso de Processos Licitatorios SESAP-RN.pdf"
     },
     {
-        "id": "POP-002",
-        "titulo": "POP — Conferência de Folhas de Ponto e Apuração de Glosas de Terceirizados",
-        "frente": "Terceirizados",
-        "tipo": "Procedimento Operacional Padrão",
-        "descricao": "Metodologia baseada em VSM para conferência ágil de frequência, checagem de certidões trabalhistas e planilha automatizada de retenção.",
-        "link": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf#page=14",
-        "download": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf"
+        "id": "BC-002",
+        "titulo": "Base de Conhecimento — Planejamento e Gestão do Plano de Contratações Anual (PCA)",
+        "frente": "Compras",
+        "tipo": "Base de Conhecimento",
+        "descricao": "Macroprocesso (v1.0 · 08/2026) que reúne as fases de planejamento, monitoramento e consolidação das demandas de contratação da Central de Compras/COADI.",
+        "link": "reports/Base de Conhecimento - Planejamento e Gestao do PCA.pdf",
+        "download": "reports/Base de Conhecimento - Planejamento e Gestao do PCA.pdf"
     },
     {
-        "id": "POP-003",
-        "titulo": "POP — Recebimento e Inspeção Técnica de Materiais de Consumo",
+        "id": "BC-003",
+        "titulo": "Base de Conhecimento — Fase de Planejamento do Plano de Contratações Anual (PCA)",
+        "frente": "Compras",
+        "tipo": "Base de Conhecimento",
+        "descricao": "Subprocesso detalhado (v1.0 · 08/2026) de levantamento, cadastro de DFDs no PNCP, priorização, compatibilidade orçamentária, aprovação e publicação do PCA.",
+        "link": "reports/Base de Conhecimento - Fase de Planejamento do PCA.pdf",
+        "download": "reports/Base de Conhecimento - Fase de Planejamento do PCA.pdf"
+    },
+    {
+        "id": "BC-004",
+        "titulo": "Base de Conhecimento — Monitoramento do Plano de Contratações Anual (PCA)",
+        "frente": "Compras",
+        "tipo": "Base de Conhecimento",
+        "descricao": "Subprocesso (v1.0 · 08/2026) de extração de dados do PNCP, calendário de compras, preenchimento de status por área técnica e atualização do dashboard de monitoramento.",
+        "link": "reports/Base de Conhecimento - Monitoramento do PCA.pdf",
+        "download": "reports/Base de Conhecimento - Monitoramento do PCA.pdf"
+    },
+    {
+        "id": "BC-005",
+        "titulo": "Base de Conhecimento — Macroprocesso de Aquisição de Materiais (SESAP/RN)",
         "frente": "Aquisições",
-        "tipo": "Procedimento Operacional Padrão",
-        "descricao": "Procedimento para inspeção física, quarentena, conferência de lotes e cadastro de entrada de medicamentos e insumos no SISLOG.",
-        "link": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf#page=37",
-        "download": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf"
+        "tipo": "Base de Conhecimento",
+        "descricao": "Documentação consolidada (v1.0 · 19/11/2026) dos quatro subprocessos de suprimentos: Gêneros Alimentícios, Bens Permanentes, Materiais de Consumo e OPME.",
+        "link": "reports/Base de Conhecimento - Macroprocesso de Aquisicao de Materiais SESAP-RN.pdf",
+        "download": "reports/Base de Conhecimento - Macroprocesso de Aquisicao de Materiais SESAP-RN.pdf"
     },
     {
-        "id": "POP-004",
-        "titulo": "Manual de Operação do Robô RPA e Painel Power BI de Inventário",
-        "frente": "Aquisições",
-        "tipo": "Manual Operacional",
-        "descricao": "Guia de uso e manutenção do script de extração automática de dados dos hospitais para apuração de estoque crítico em tempo real.",
-        "link": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf#page=52",
-        "download": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf"
+        "id": "BC-006",
+        "titulo": "Base de Conhecimento — Adesão e Parametrização Inicial da Unidade ao PNGC/ApuraSUS",
+        "frente": "Custos",
+        "tipo": "Base de Conhecimento",
+        "descricao": "Documentação (v1.0 · 13/11/2026) para adesão formal da unidade ao PNGC, liberação de acesso SCPA/ApuraSUS e parametrização de centros de custo, itens e rateios.",
+        "link": "reports/Base de Conhecimento - Adesao e Parametrizacao Inicial PNGC ApuraSUS.pdf",
+        "download": "reports/Base de Conhecimento - Adesao e Parametrizacao Inicial PNGC ApuraSUS.pdf"
     },
     {
-        "id": "POP-005",
-        "titulo": "Manual de Gestão e Fiscalização de Contratos de Manutenção Hospitalar",
-        "frente": "Manutenção",
-        "tipo": "Manual de Gestão",
-        "descricao": "Manual completo para fiscais técnicos e administrativos com critérios de medição de ordens de serviço, cálculo de MTTR e aplicação de glosas.",
-        "link": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf#page=67",
-        "download": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf"
+        "id": "BC-007",
+        "titulo": "Base de Conhecimento — Apuração Mensal de Custos Hospitalares no ApuraSUS",
+        "frente": "Custos",
+        "tipo": "Base de Conhecimento",
+        "descricao": "Rotina mensal (v1.0 · 13/11/2026) de apuração de custos por absorção (alocação recíproca), geração de arquivos DSP/PRD e emissão de relatórios até o dia 20.",
+        "link": "reports/Base de Conhecimento - Apuracao Mensal de Custos Hospitalares ApuraSUS.pdf",
+        "download": "reports/Base de Conhecimento - Apuracao Mensal de Custos Hospitalares ApuraSUS.pdf"
     },
     {
-        "id": "POP-006",
-        "titulo": "Manual de Obtenção de Acesso e Operação no Contratos.gov.br",
+        "id": "BC-008",
+        "titulo": "Base de Conhecimento — Ingestão e Visualização dos Dados no Painel de Custos Hospitalares",
+        "frente": "Custos",
+        "tipo": "Base de Conhecimento",
+        "descricao": "Processo tecnológico (v1.0 · 13/11/2026) de envio dos CSVs do ApuraSUS ao Painel de Custos (gateway, API Python e Supabase) com validação, conciliação e selo de qualidade.",
+        "link": "reports/Base de Conhecimento - Ingestao e Visualizacao Painel de Custos Hospitalares.pdf",
+        "download": "reports/Base de Conhecimento - Ingestao e Visualizacao Painel de Custos Hospitalares.pdf"
+    },
+    {
+        "id": "BC-009",
+        "titulo": "Base de Conhecimento — Macroprocesso da Frente de Sistemas e Contratos",
         "frente": "Sistemas",
-        "tipo": "Manual de Sistema",
-        "descricao": "Passo a passo com telas do sistema federal para cadastramento de fiscais, autenticação Gov.br e lançamento de atestos eletrônicos.",
-        "link": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf#page=63",
-        "download": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf"
-    },
-    {
-        "id": "POP-007",
-        "titulo": "POP — Rito de Liquidação Digital de Pagamentos de Contratos Formalizados",
-        "frente": "Sistemas",
-        "tipo": "Procedimento Operacional Padrão",
-        "descricao": "Fluxo integrado entre SEI, SIPAC e Contratos.gov.br para validação de notas fiscais com redução do ciclo de liquidação.",
-        "link": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf#page=60",
-        "download": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf"
-    },
-    {
-        "id": "POP-008",
-        "titulo": "Caderno de Encargos e Minuta Padrão de Manutenção Predial e Hospitalar",
-        "frente": "Manutenção",
-        "tipo": "Caderno Técnico",
-        "descricao": "Minuta contratual padronizada do Projeto DIMP com cláusulas de garantia, SLA e matriz de penalidades técnicas para editais da SESAP.",
-        "link": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf#page=98",
-        "download": "reports/Relatório Parcial Projeto DIMP SESAP  etapa 2.pdf"
-    },
-    {
-        "id": "POP-009",
-        "titulo": "Manual de Aquisição e Rastreabilidade de OPME",
-        "frente": "Aquisições",
-        "tipo": "Manual Operacional",
-        "descricao": "Diretrizes para regulação e fiscalização de materiais implantáveis especiais, auditoria de prontuários cirúrgicos e controle de consignados.",
-        "link": "reports/Relatório Parcial Projeto DIMP SESAP.pdf#page=32",
-        "download": "reports/Relatório Parcial Projeto DIMP SESAP.pdf"
-    },
-    {
-        "id": "POP-010",
-        "titulo": "POP — Coleta, Fracionamento e Distribuição Segura de Hemocomponentes",
-        "frente": "Históricos e Transversais",
-        "tipo": "Procedimento Operacional Padrão",
-        "descricao": "Protocolo técnico de segurança transfusional e fluxo de informação no SBSWeb do HEMONORTE.",
-        "link": "reports/Relatório Parcial Projeto DIMP SESAP.pdf#page=60",
-        "download": "reports/Relatório Parcial Projeto DIMP SESAP.pdf"
+        "tipo": "Base de Conhecimento",
+        "descricao": "Documentação oficial (v1.0 · 20/11/2026) integrando mapeamento de pagamento contratual, implantação Contratos.gov.br–SEI, DPCON, estudo de produtividade e dashboards.",
+        "link": "reports/Base de Conhecimento - Macroprocesso Frente de Sistemas e Contratos.pdf",
+        "download": "reports/Base de Conhecimento - Macroprocesso Frente de Sistemas e Contratos.pdf"
     }
 ]
 
@@ -983,6 +803,302 @@ capacitacoes = [
     }
 ]
 
+# 6. ENRIQUECIMENTO DE MONITORAMENTO E HISTÓRICO DE VERSÕES PARA TODOS OS PROCESSOS (CICLO BIENAL DE 2 ANOS)
+def format_br_date(date_str, add_years=0):
+    """Converte 'YYYY-MM-DD' em 'DD/MM/YYYY' ou 'YYYY-MM' em 'MM/YYYY', somando anos."""
+    if not date_str or '-' not in date_str:
+        return "A confirmar"
+    parts = date_str.split('-')
+    year = int(parts[0]) + add_years
+    month = parts[1].zfill(2)
+    if len(parts) >= 3:
+        day = parts[2].zfill(2)
+        return f"{day}/{month}/{year}"
+    return f"{month}/{year}"
+
+criterios_revisao_por_frente = {
+    "Compras": "Revisão ordinária bienal (2 anos) ou extraordinária por alteração na Lei nº 14.133/2021, atualização do PCA/PNCP, mudança hierárquica na Central de Compras ou integração com Compras.gov.br.",
+    "Aquisições": "Revisão ordinária bienal (2 anos) ou extraordinária por mudança no fluxo logístico da CAS, inclusão/exclusão de automações RPA/BI no SIPAC ou reestruturação das unidades hospitalares.",
+    "Manutenção": "Revisão ordinária bienal (2 anos) ou extraordinária por implantação da minuta contratual padrão (PCM/SLA/IMR), atualização de normas técnicas de engenharia clínica ou mudança de sistema CMMS.",
+    "Terceirizados": "Revisão ordinária bienal (2 anos) ou extraordinária por atualização de ferramentas de automação (Bot Planilhas / Extrator Universal), alterações trabalhistas ou reestruturação da CGC/DPCON.",
+    "Custos": "Revisão ordinária bienal (2 anos) ou extraordinária por inclusão de novos módulos do ApuraSUS, alterações orçamentárias/contábeis ou redefinição de centros de custo na SESAP.",
+    "Sistemas": "Revisão ordinária bienal (2 anos) ou extraordinária por integração entre sistemas (Contratos.gov.br, SEI, SIPAC), alteração de perfis de acesso ou atualização na estrutura de governança da TI."
+}
+
+for p in processos:
+    dt = p.get("ultima_atualizacao", "2026-11")
+    data_atual_br = format_br_date(dt, add_years=0)
+    proxima_atual_br = format_br_date(dt, add_years=2)
+    frente = p.get("frente", "Compras")
+    unidade = p.get("unidade", "Unidade Administrativa SESAP/RN")
+
+    p["data_atualizacao_br"] = data_atual_br
+    p["proxima_atualizacao"] = proxima_atual_br
+    p["periodicidade_revisao"] = "Bienal (a cada 2 anos)"
+    p["criterio_revisao"] = criterios_revisao_por_frente.get(
+        frente,
+        "Revisão ordinária a cada 2 anos ou extraordinária por mudança na estrutura hierárquica, alteração do processo, inclusão/exclusão de ferramenta ou ponto crítico de revisão."
+    )
+
+    if not p.get("historico_versoes"):
+        p["historico_versoes"] = [
+            {
+                "versao": str(p.get("versao", "1.0")),
+                "data": data_atual_br,
+                "alteracao": "Emissão inicial da Base de Conhecimento e fluxograma mapeado.",
+                "motivacao": "Formalização institucional no Repositório DIMP",
+                "responsavel": unidade
+            }
+        ]
+
+# 7. CRONOGRAMA E PLANO DE TRABALHO DE IMPLEMENTAÇÃO DAS MELHORIAS
+cronograma_melhorias = [
+    {
+        "id": "MEL-001",
+        "frente": "Terceirizados",
+        "acao": "Implantação e disseminação do Bot Planilhas e Extrator Universal na conferência de folhas de ponto",
+        "objetivo": "Reduzir em >98% o tempo de tratamento documental e padronizar o atesto mensal dos contratos de terceirização (R$ 115 mi/ano).",
+        "etapa": "Fase Tática — Automação e Padronização",
+        "prazo": "Nov/2025 – Out/2026",
+        "responsavel": "CGC / DPCON / Fiscais de Contrato",
+        "status": "Em andamento"
+    },
+    {
+        "id": "MEL-002",
+        "frente": "Aquisições",
+        "acao": "Cadastramento estrutural de setores ocultos no SIPAC e concessão de perfis operacionais",
+        "objetivo": "Regularizar o cadastro estrutural das 56 unidades de saúde e eliminar o Efeito Casca no módulo Almoxarifado.",
+        "etapa": "Eixo 1 — Estabilização Sistêmica",
+        "prazo": "Mai/2026 – Jun/2026",
+        "responsavel": "CAS / TI / Equipe DIMP",
+        "status": "Em andamento"
+    },
+    {
+        "id": "MEL-003",
+        "frente": "Aquisições",
+        "acao": "Saneamento do backlog de entrada (687 notas fiscais) e monitoramento quinzenal por RPA Certifica-Nota",
+        "objetivo": "Reduzir o tempo médio de espera das notas pendentes para menos de 30 dias e manter o ciclo de consolidação em até 15 minutos.",
+        "etapa": "Eixo 1 e 2 — Saneamento e Sustentabilidade",
+        "prazo": "Mai/2026 – Out/2026",
+        "responsavel": "CAS / Fiscais de Unidade / Automação",
+        "status": "Em andamento"
+    },
+    {
+        "id": "MEL-004",
+        "frente": "Aquisições",
+        "acao": "Homologação do Grau de Utilização do SIPAC e expansão do Dashboard Andon georreferenciado",
+        "objetivo": "Institucionalizar o indicador oficial de maturidade da CAS com alertas automáticos de desvios de backlog.",
+        "etapa": "Eixo 3 — Inteligência de Processos",
+        "prazo": "Jul/2026 – Out/2026",
+        "responsavel": "Gestão CAS / TI / Equipe DIMP",
+        "status": "Planejado"
+    },
+    {
+        "id": "MEL-005",
+        "frente": "Sistemas",
+        "acao": "Conclusão da integração Contratos.gov.br – SEI e capacitação dos fiscais e gestores",
+        "objetivo": "Permitir importação direta de documentos do SEI para o Contratos.gov.br, eliminando retrabalho e ampliando a base além dos 47 contratos iniciais.",
+        "etapa": "Fase Tática — Integração Sistêmica",
+        "prazo": "Jan/2026 – Out/2026",
+        "responsavel": "COTIC / UGTSIC / CTI / DPCON",
+        "status": "Em andamento"
+    },
+    {
+        "id": "MEL-006",
+        "frente": "Sistemas",
+        "acao": "Estruturação física e organizacional da Unidade de Gestão de Contratos (DPCON) e modelo de bonificação de fiscais",
+        "objetivo": "Consolidar o layout aprovado (Opção 2 — 10º andar) e definir critérios jurídicos para pontuação de produtividade dos fiscais.",
+        "etapa": "Fase Tática — Governança Contratual",
+        "prazo": "Fev/2026 – Out/2026",
+        "responsavel": "Gabinete / COADI / Assessoria Jurídica",
+        "status": "Em andamento"
+    },
+    {
+        "id": "MEL-007",
+        "frente": "Manutenção",
+        "acao": "Implantação piloto da Minuta Contratual Padrão (PCM, SLA, KPI e IMR) no Hemonorte",
+        "objetivo": "Validar o modelo de pagamento vinculado a desempenho e níveis de serviço em ambiente real para replicação nas demais unidades.",
+        "etapa": "Fase Tática — Piloto de Manutenção",
+        "prazo": "Mai/2026 – Out/2026",
+        "responsavel": "Engenharia Clínica / Hemonorte / Fiscais",
+        "status": "Planejado"
+    },
+    {
+        "id": "MEL-008",
+        "frente": "Compras",
+        "acao": "Integração PNCP – Compras.gov.br (alternativa priorizada via método multicritério FITradeoff)",
+        "objetivo": "Reduzir preenchimentos manuais e planilhas intermediárias no acompanhamento do Plano de Contratações Anual (PCA).",
+        "etapa": "Fase Tática — Modernização da Central de Compras",
+        "prazo": "Mai/2026 – Out/2026",
+        "responsavel": "Central de Compras / TI SESAP",
+        "status": "Planejado"
+    },
+    {
+        "id": "MEL-009",
+        "frente": "Compras",
+        "acao": "Formalização da rotina de governança do PCA (reuniões operacionais, táticas e estratégicas)",
+        "objetivo": "Instituir acompanhamento quinzenal/mensal/bimestral com ata formal de encaminhamentos apoiada pelo Dashboard PCA.",
+        "etapa": "Fase Tática — Governança do PCA",
+        "prazo": "Mai/2026 – Out/2026",
+        "responsavel": "Central de Compras / Áreas Demandantes",
+        "status": "Em andamento"
+    },
+    {
+        "id": "MEL-010",
+        "frente": "Custos",
+        "acao": "Regularização de credenciais no ApuraSUS e construção de dashboards gerenciais de custos",
+        "objetivo": "Extrair indicadores confiáveis de custos hospitalares e ambulatoriais para subsidiar a alocação orçamentária da Secretaria Adjunta.",
+        "etapa": "Fase Tática — Gestão de Custos",
+        "prazo": "Mar/2026 – Out/2026",
+        "responsavel": "Núcleo de Economia da Saúde / Secretaria Adjunta",
+        "status": "Em andamento"
+    }
+]
+
+# 8. RELAÇÃO COM OS INDICADORES CRÍTICOS E PAINEL DE MONITORAMENTO (EVIDENCIADO DOS DASHBOARDS)
+indicadores_criticos = [
+    {
+        "codigo": "IND-001",
+        "nome": "Tempo de Ciclo de Consolidação das Notas Fiscais (RPA Certifica-Nota)",
+        "frente": "Aquisições",
+        "valor_evidenciado": "9 min (–98%)",
+        "meta": "< 15 minutos",
+        "criterio_mensuracao": "Tempo total decorrido do início da extração automatizada no SIPAC até a consolidação das 56 unidades (antes: ~480 min / 8h).",
+        "periodicidade": "Quinzenal",
+        "responsavel": "Coordenadoria de Aquisições e Suprimentos (CAS)",
+        "painel_nome": "Dashboard de Aquisições",
+        "painel_url": "https://sesapbpm.github.io/dashboard_aquisi-es_2.0_atualizado/",
+        "evidencia": "Relatório Parcial Nov/2025–Abr/2026 (p. 20) · Logs RPA SIPAC",
+        "destaque_painel": True
+    },
+    {
+        "codigo": "IND-002",
+        "nome": "Backlog de Entrada e Tempo de Espera de Notas Fiscais (SIPAC)",
+        "frente": "Aquisições",
+        "valor_evidenciado": "687 notas",
+        "meta": "Espera média < 30 dias",
+        "criterio_mensuracao": "Quantidade de notas fiscais pendentes de recebimento definitivo e tempo médio de espera (em dias) por unidade de saúde.",
+        "periodicidade": "Quinzenal",
+        "responsavel": "CAS / Fiscais de Unidade",
+        "painel_nome": "Dashboard de Aquisições",
+        "painel_url": "https://sesapbpm.github.io/dashboard_aquisi-es_2.0_atualizado/",
+        "evidencia": "Dashboard de Gestão à Vista (Andon) · Relatório Etapa 3 (p. 20)",
+        "destaque_painel": True
+    },
+    {
+        "codigo": "IND-003",
+        "nome": "Grau de Utilização do SIPAC Almoxarifado",
+        "frente": "Aquisições",
+        "valor_evidenciado": "56 unidades",
+        "meta": "Mín. 80% ativas",
+        "criterio_mensuracao": "Ponderação entre Índice de Conformidade de Recebimento (RPA Certifica-Nota) e Índice de Movimentação de Estoque (RPA Giro-Estoque).",
+        "periodicidade": "Quinzenal",
+        "responsavel": "Coordenadoria de Aquisições e Suprimentos (CAS)",
+        "painel_nome": "Dashboard de Aquisições",
+        "painel_url": "https://sesapbpm.github.io/dashboard_aquisi-es_2.0_atualizado/",
+        "evidencia": "Dashboard de Aquisições · Relatório Etapa 3 (p. 23–27)",
+        "destaque_painel": False
+    },
+    {
+        "codigo": "IND-004",
+        "nome": "Tempo de Conversão e Auditoria Documental de Terceirizados",
+        "frente": "Terceirizados",
+        "valor_evidenciado": "30 seg (>98%)",
+        "meta": "≤ 1 minuto por lote",
+        "criterio_mensuracao": "Tempo médio para extração de PDFs (FGTS Digital, Ticket, Pluxee, Caixa) para planilha consolidada (antes: ~40 min manuais).",
+        "periodicidade": "Mensal",
+        "responsavel": "Comissão de Gerenciamento de Contratos (CGC / DPCON)",
+        "painel_nome": "Painel do Projeto DIMP",
+        "painel_url": "https://dashprojetosesap.streamlit.app/",
+        "evidencia": "Software Extrator Universal e Bot Planilhas · Relatório Etapa 3 (p. 9–12)",
+        "destaque_painel": True
+    },
+    {
+        "codigo": "IND-005",
+        "nome": "Redução no Tempo de Conferência de Folhas de Ponto (Atesto)",
+        "frente": "Terceirizados",
+        "valor_evidenciado": "37,5% a 60%",
+        "meta": "Lead Time ≤ 15 dias úteis",
+        "criterio_mensuracao": "Redução percentual do tempo gasto pelos fiscais na conferência de ponto (piloto: –37,5%; ciclo VSM TO BE: de 38 para 15 dias úteis).",
+        "periodicidade": "Mensal",
+        "responsavel": "CGC / Fiscais de Contratos Terceirizados",
+        "painel_nome": "Painel do Projeto DIMP",
+        "painel_url": "https://dashprojetosesap.streamlit.app/",
+        "evidencia": "VSM TO BE e Piloto de Planilha Padronizada · Relatórios Etapas 2 e 3",
+        "destaque_painel": True
+    },
+    {
+        "codigo": "IND-006",
+        "nome": "Monitoramento de Contratos Ativos, Vigência e Volume Financeiro",
+        "frente": "Sistemas",
+        "valor_evidenciado": "R$ 115 mi/ano",
+        "meta": "100% contratos rastreados",
+        "criterio_mensuracao": "Acompanhamento de contratos vigentes por modalidade, aditivos, fornecedores, valores empenhados e alertas de vencimento.",
+        "periodicidade": "Mensal",
+        "responsavel": "Unidade de Gestão de Contratos (DPCON / COADI)",
+        "painel_nome": "Dashboard de Contratos",
+        "painel_url": "https://sesapbpm.github.io/DashboardContratos/",
+        "evidencia": "Dashboard de Contratos SESAP · Relatório Etapa 3 (p. 10)",
+        "destaque_painel": True
+    },
+    {
+        "codigo": "IND-007",
+        "nome": "Adoção e Migração de Contratos para o Contratos.gov.br",
+        "frente": "Sistemas",
+        "valor_evidenciado": "47 contratos",
+        "meta": "≥ 90% da carteira ativa",
+        "criterio_mensuracao": "Número e percentual de contratos ativos da SESAP cadastrados e geridos na plataforma Contratos.gov.br integrada ao SEI.",
+        "periodicidade": "Mensal",
+        "responsavel": "CTI / UGTSIC / DPCON",
+        "painel_nome": "Dashboard de Contratos",
+        "painel_url": "https://sesapbpm.github.io/DashboardContratos/",
+        "evidencia": "Levantamento Contratos.gov.br · Relatório Etapa 3 (p. 30)",
+        "destaque_painel": False
+    },
+    {
+        "codigo": "IND-008",
+        "nome": "Execução e Acompanhamento do Plano de Contratações Anual (PCA)",
+        "frente": "Compras",
+        "valor_evidenciado": "416 contratações",
+        "meta": "≥ 85% dentro do calendário",
+        "criterio_mensuracao": "Percentual de demandas planejadas no PCA/PNCP em execução ou concluídas por unidade hospitalar, categoria de item e valor estimado.",
+        "periodicidade": "Mensal / Bimestral",
+        "responsavel": "Central de Compras / Áreas Demandantes",
+        "painel_nome": "Dashboard Central de Compras (PCA)",
+        "painel_url": "https://sesapbpm.github.io/pca-sesap-dashboard/",
+        "evidencia": "Dashboard Analítico PCA/PNCP · Relatório Etapa 3 (p. 58)",
+        "destaque_painel": True
+    },
+    {
+        "codigo": "IND-009",
+        "nome": "Disponibilidade de Ativos e Tempo Médio de Reparo (MTTR / SLA)",
+        "frente": "Manutenção",
+        "valor_evidenciado": "SLA & IMR",
+        "meta": "Disponibilidade ≥ 95%",
+        "criterio_mensuracao": "Cálculo de MTTR, MTBF, cumprimento do Plano Mestre de Manutenção (PMM) e conformidade de Ordens de Serviço vinculadas ao IMR.",
+        "periodicidade": "Mensal",
+        "responsavel": "Engenharia Clínica / Fiscal Técnico (Hemonorte)",
+        "painel_nome": "Painel do Projeto DIMP",
+        "painel_url": "https://dashprojetosesap.streamlit.app/",
+        "evidencia": "Minuta Contratual Padrão PCM (Cláusulas 7ª a 10ª) · Relatório Etapa 3 (p. 38–40)",
+        "destaque_painel": False
+    },
+    {
+        "codigo": "IND-010",
+        "nome": "Apuração de Custos Hospitalares e Ambulatoriais (ApuraSUS)",
+        "frente": "Custos",
+        "valor_evidenciado": "Em estruturação",
+        "meta": "100% unidades mapeadas",
+        "criterio_mensuracao": "Consolidação dos custos reais por centro de custo e serviço prestado na rede estadual com base nos dados oficiais do ApuraSUS.",
+        "periodicidade": "Trimestral",
+        "responsavel": "Núcleo de Economia da Saúde / Secretaria Adjunta",
+        "painel_nome": "Painel do Projeto DIMP",
+        "painel_url": "https://dashprojetosesap.streamlit.app/",
+        "evidencia": "Relatório Parcial Nov/2025–Abr/2026 (Seção 2.3 — p. 13–15)",
+        "destaque_painel": False
+    }
+]
+
 # Gravar arquivos JSON
 with open('dados/processos.json', 'w', encoding='utf-8') as f:
     json.dump(processos, f, ensure_ascii=False, indent=2)
@@ -999,13 +1115,21 @@ with open('dados/documentos.json', 'w', encoding='utf-8') as f:
 with open('dados/capacitacoes.json', 'w', encoding='utf-8') as f:
     json.dump(capacitacoes, f, ensure_ascii=False, indent=2)
 
+with open('dados/cronograma_melhorias.json', 'w', encoding='utf-8') as f:
+    json.dump(cronograma_melhorias, f, ensure_ascii=False, indent=2)
+
+with open('dados/indicadores_criticos.json', 'w', encoding='utf-8') as f:
+    json.dump(indicadores_criticos, f, ensure_ascii=False, indent=2)
+
 # Objeto global consolidado para suporte offline e GitHub Pages
 dados_portal = {
     "processos": processos,
     "modelos": modelos_documentos,
     "pops_manuais": pops_manuais,
     "documentos": documentos,
-    "capacitacoes": capacitacoes
+    "capacitacoes": capacitacoes,
+    "cronograma_melhorias": cronograma_melhorias,
+    "indicadores_criticos": indicadores_criticos
 }
 
 js_content = "/**\n * Base de Dados Institucional do Portal BPM SESAP/RN\n * Carregada globalmente para suporte offline e GitHub Pages\n */\nwindow.DIMP_DATA = " + json.dumps(dados_portal, ensure_ascii=False, indent=2) + ";\n"
@@ -1013,4 +1137,4 @@ js_content = "/**\n * Base de Dados Institucional do Portal BPM SESAP/RN\n * Car
 with open('js/dados-portal.js', 'w', encoding='utf-8') as f:
     f.write(js_content)
 
-print(f"Sucesso! Compilados {len(processos)} processos, {len(modelos_documentos)} modelos, {len(pops_manuais)} POPs/manuais, {len(documentos)} relatórios e {len(capacitacoes)} capacitações.")
+print(f"Sucesso! Compilados {len(processos)} processos (com Base de Conhecimento pronta + Terceirizados), {len(modelos_documentos)} modelos, {len(pops_manuais)} Bases de Conhecimento oficiais, {len(documentos)} relatórios, {len(cronograma_melhorias)} ações de melhoria e {len(indicadores_criticos)} indicadores críticos.")
